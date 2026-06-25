@@ -1,0 +1,1144 @@
+<!DOCTYPE html>
+<html lang="te">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ITR Filing Assistant | AIS/Form16 Auto Extract | AY 2026-27</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Noto+Sans+Telugu:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Inter',sans-serif;background:#EEF2FB;color:#0A1628;min-height:100vh}
+.te{font-family:'Noto Sans Telugu',sans-serif}.hidden{display:none!important}
+:root{--nv:#00296B;--nv2:#1A4494;--or:#E86500;--or2:#FF8C35;--gr:#138808;--gr2:#1BA83A;--rd:#C62828;
+  --g1:#F4F7FF;--g2:#DDE4F5;--g3:#BBC8E8;--g4:#8090B0;--g5:#4A5870;--g6:#1E2E48;
+  --r:12px;--s2:0 4px 18px rgba(0,41,107,.10);--s3:0 8px 36px rgba(0,41,107,.15)}
+.tri{height:5px;background:linear-gradient(to right,#FF9933 33.33%,#fff 33.33% 66.67%,#138808 66.67%)}
+
+/* LANDING */
+#land{min-height:100vh;background:linear-gradient(150deg,var(--nv) 0%,var(--nv2) 60%,#1E52A0 100%);display:flex;flex-direction:column}
+.lnav{display:flex;align-items:center;padding:20px 36px;gap:14px}
+.logo{width:46px;height:46px;background:var(--or);border-radius:11px;display:flex;align-items:center;justify-content:center;font-size:24px;flex-shrink:0}
+.ltit h1{color:#fff;font-size:18px;font-weight:700}
+.ltit p{color:#8AA4D4;font-size:11px;font-family:'Noto Sans Telugu',sans-serif}
+.fbdg{margin-left:auto;background:rgba(19,136,8,.25);border:1px solid #4DD96A;color:#7EF09E;padding:5px 14px;border-radius:20px;font-size:12px;font-weight:700}
+.lhero{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:48px 20px;text-align:center}
+.lico{font-size:68px;margin-bottom:16px}
+.ltag{display:inline-flex;align-items:center;gap:6px;background:rgba(19,136,8,.2);border:1px solid rgba(77,217,106,.4);color:#7EF09E;padding:6px 18px;border-radius:20px;font-size:13px;font-weight:700;margin-bottom:20px}
+.lh2{font-size:clamp(26px,5vw,50px);font-weight:800;color:#fff;line-height:1.1;margin-bottom:10px}
+.lh2 span{color:var(--or2)}
+.lsub{font-size:15px;color:#9AB4D8;max-width:520px;margin-bottom:6px;font-family:'Noto Sans Telugu',sans-serif}
+.lsub2{font-size:13px;color:#7090B8;margin-bottom:32px}
+.lfts{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;max-width:720px;margin-bottom:32px}
+.ft{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.12);border-radius:10px;padding:16px;text-align:left}
+.ft .fi{font-size:22px;margin-bottom:7px}
+.ft h4{font-size:12px;font-weight:700;color:#fff;margin-bottom:3px}
+.ft p{font-size:11px;color:#7090B8;font-family:'Noto Sans Telugu',sans-serif;line-height:1.5}
+.docs-row{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin-bottom:28px}
+.doc-chip{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.2);color:#C8D8EE;padding:7px 14px;border-radius:8px;font-size:12px;display:flex;align-items:center;gap:6px}
+.nkbox{background:rgba(19,136,8,.15);border:1px solid rgba(77,217,106,.3);border-radius:10px;padding:14px 18px;margin-bottom:26px;max-width:600px;display:flex;align-items:flex-start;gap:12px}
+.nkbox .ni{font-size:28px}
+.nkbox h4{color:#7EF09E;font-size:13px;font-weight:700;margin-bottom:3px}
+.nkbox p{color:#5AB87A;font-size:11px;font-family:'Noto Sans Telugu',sans-serif;line-height:1.5}
+.btn-start{background:linear-gradient(135deg,var(--or),var(--or2));color:#fff;border:none;padding:18px 54px;border-radius:50px;font-size:17px;font-weight:700;cursor:pointer;box-shadow:0 8px 28px rgba(232,101,0,.4);transition:all .2s;font-family:'Noto Sans Telugu',sans-serif}
+.btn-start:hover{transform:translateY(-2px)}
+
+/* APP */
+#app{min-height:100vh;display:flex;flex-direction:column}
+.ahd{background:var(--nv);position:sticky;top:0;z-index:100;box-shadow:var(--s3)}
+.ahd-i{display:flex;align-items:center;padding:12px 32px;gap:14px}
+.ahd-i .ltit h1{font-size:16px}
+.napib{margin-left:auto;background:rgba(19,136,8,.2);border:1px solid rgba(77,217,106,.3);color:#6ED47E;padding:4px 14px;border-radius:12px;font-size:11px;font-weight:700}
+.pbar{background:#fff;border-bottom:1px solid var(--g2);padding:12px 24px}
+.pinn{display:flex;align-items:center;max-width:880px;margin:0 auto}
+.psw{display:flex;align-items:center}
+.pc{width:28px;height:28px;border-radius:50%;border:2px solid var(--g3);display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;color:var(--g4);background:#fff;transition:all .3s}
+.pc.act{border-color:var(--or);background:var(--or);color:#fff}
+.pc.don{border-color:var(--gr);background:var(--gr);color:#fff}
+.pl{font-size:10px;font-weight:600;color:var(--g4);margin-left:5px;white-space:nowrap}
+.pl.act{color:var(--or)}.pl.don{color:var(--gr)}
+.pline{flex:1;height:2px;background:var(--g3);margin:0 4px}
+.pline.don{background:var(--gr)}
+.amain{flex:1;max-width:900px;margin:24px auto;padding:0 20px;width:100%}
+
+/* LIVE TICKER */
+.ticker{background:linear-gradient(135deg,var(--nv),var(--nv2));border-radius:var(--r);padding:12px 20px;margin-bottom:16px;display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+.ti{flex:1;min-width:100px}
+.ti .tl{font-size:10px;color:#8AA4D4;font-family:'Noto Sans Telugu',sans-serif}
+.ti .tv{font-size:18px;font-weight:800;color:#fff}
+.tbst{padding:4px 12px;border-radius:12px;font-size:11px;font-weight:700}
+.tbst.nw{background:rgba(27,168,58,.25);color:#6EDA8E}
+.tbst.ol{background:rgba(232,101,0,.25);color:#FFB87A}
+.tbst.b{background:var(--gr2);color:#fff}
+
+/* CARDS */
+.card{background:#fff;border-radius:var(--r);box-shadow:var(--s2);padding:26px 30px;margin-bottom:18px}
+.chd{display:flex;align-items:center;gap:14px;padding-bottom:18px;border-bottom:2px solid var(--g1);margin-bottom:22px}
+.cic{width:44px;height:44px;border-radius:11px;background:linear-gradient(135deg,var(--nv),var(--nv2));display:flex;align-items:center;justify-content:center;font-size:21px;flex-shrink:0}
+.ctt h2{font-size:17px;font-weight:700;color:var(--nv)}
+.ctt p{font-size:12px;color:var(--g4);font-family:'Noto Sans Telugu',sans-serif;margin-top:2px}
+
+/* UPLOAD ZONE */
+.dz{border:2.5px dashed var(--g3);border-radius:var(--r);padding:40px 24px;text-align:center;cursor:pointer;transition:all .2s;background:var(--g1)}
+.dz:hover,.dz.over{border-color:var(--or);background:#FFF5EE}
+.dz .di{font-size:48px;margin-bottom:12px}
+.dz h3{font-size:16px;font-weight:700;color:var(--nv);margin-bottom:6px}
+.dz p{font-size:12px;color:var(--g4);font-family:'Noto Sans Telugu',sans-serif}
+.dtypes{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin-top:12px}
+.dtype{background:#fff;border:1px solid var(--g2);color:var(--g5);padding:4px 12px;border-radius:12px;font-size:11px;font-weight:600}
+.flist{margin-top:14px;display:flex;flex-direction:column;gap:8px}
+.fitem{display:flex;align-items:center;gap:10px;background:#fff;border:1px solid var(--g2);border-radius:8px;padding:10px 14px}
+.fitem .fi2{font-size:20px;flex-shrink:0}
+.fitem .fn{flex:1}
+.fitem .fn .fname{font-size:12px;font-weight:600;color:var(--nv)}
+.fitem .fn .fst{font-size:11px;color:var(--g4)}
+.fitem .fstatus{font-size:10px;font-weight:700;padding:2px 8px;border-radius:8px}
+.fstatus.ok{background:rgba(27,168,58,.15);color:var(--gr2)}
+.fstatus.proc{background:rgba(232,101,0,.15);color:var(--or)}
+.fstatus.err{background:rgba(198,40,40,.15);color:var(--rd)}
+.frm{color:var(--rd);cursor:pointer;font-size:16px;padding:2px 6px}
+
+/* EXTRACT RESULTS */
+.ext-box{background:linear-gradient(135deg,#F0F5FF,#E8EFFF);border:1px solid var(--g2);border-radius:10px;padding:16px;margin-top:14px}
+.ext-box h4{font-size:13px;font-weight:700;color:var(--nv);margin-bottom:10px;display:flex;align-items:center;gap:8px}
+.ext-rows{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.ext-row{display:flex;justify-content:space-between;align-items:center;background:#fff;border-radius:6px;padding:7px 12px;font-size:12px}
+.ext-row .ek{color:var(--g5);font-family:'Noto Sans Telugu',sans-serif}
+.ext-row .ev{font-weight:700;color:var(--nv)}
+.ext-row.hi .ev{color:var(--gr2)}
+
+/* FORMS */
+.fg{display:flex;flex-direction:column;gap:5px}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.g3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:16px}
+label{font-size:12px;font-weight:600;color:var(--g6);display:block}
+.tl2{font-family:'Noto Sans Telugu',sans-serif;font-size:10px;color:var(--g4);font-weight:400;display:block;margin-top:1px}
+input[type=text],input[type=number],input[type=email],input[type=tel],select{border:1.5px solid var(--g2);border-radius:8px;padding:10px 13px;font-size:13px;color:var(--nv);outline:none;transition:border .2s,box-shadow .2s;width:100%;font-family:'Inter',sans-serif;background:#fff}
+input:focus,select:focus{border-color:var(--or);box-shadow:0 0 0 3px rgba(232,101,0,.08)}
+input[type=number]::-webkit-inner-spin-button,input[type=number]::-webkit-outer-spin-button{-webkit-appearance:none}
+.ri{position:relative}.ri::before{content:'₹';position:absolute;left:12px;top:50%;transform:translateY(-50%);font-weight:700;color:var(--g4);font-size:13px;z-index:1}
+.ri input{padding-left:24px}
+.fh{font-size:10px;color:var(--g4);margin-top:3px;font-family:'Noto Sans Telugu',sans-serif}
+.stit{font-size:13px;font-weight:700;color:var(--nv);display:flex;align-items:center;gap:8px;margin:20px 0 14px;padding-bottom:7px;border-bottom:1px solid var(--g1)}
+.stit::before{content:'';width:4px;height:15px;background:var(--or);border-radius:2px}
+
+/* INFO BOXES */
+.ib{background:linear-gradient(135deg,#EEF3FF,#E5EDFF);border-left:4px solid var(--nv2);border-radius:0 8px 8px 0;padding:12px 15px;margin:10px 0}
+.ib .te{font-size:12px;color:var(--nv);line-height:1.8}
+.gb{background:linear-gradient(135deg,#EDFAF2,#DFF5E8);border-left:4px solid var(--gr2);border-radius:0 8px 8px 0;padding:12px 15px;margin:10px 0}
+.gb .te{font-size:12px;color:#0A5C1E;line-height:1.8}
+.ob{background:linear-gradient(135deg,#FFF7EF,#FFEDDA);border-left:4px solid var(--or);border-radius:0 8px 8px 0;padding:12px 15px;margin:10px 0}
+.ob .te{font-size:12px;color:#7A3800;line-height:1.8}
+
+/* WHY BOX */
+.wb{display:none;background:linear-gradient(135deg,#F0F5FF,#E8EFFF);border:1px solid var(--g2);border-radius:8px;padding:10px 14px;margin-top:6px}
+.wb.open{display:block}.wb .te{font-size:11px;color:var(--nv2);line-height:1.8}
+.wbtn{display:inline-flex;align-items:center;gap:4px;background:var(--g1);border:1px solid var(--g2);color:var(--nv2);padding:3px 10px;border-radius:10px;font-size:10px;font-weight:600;cursor:pointer;margin-top:4px;font-family:'Noto Sans Telugu',sans-serif;user-select:none}
+
+/* REGIME CARDS */
+.rcards{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:6px}
+.rcard{border:2px solid var(--g2);border-radius:10px;padding:14px;cursor:pointer;transition:all .2s}
+.rcard.on{border-color:var(--or);background:linear-gradient(135deg,#FFF5EE,#FFF0E5)}
+.rcard h4{font-size:13px;font-weight:700;color:var(--nv);margin-bottom:4px}
+.rcard .rs{font-size:11px;color:var(--g4);font-family:'Noto Sans Telugu',sans-serif;margin-bottom:8px}
+.rcard .rsl{font-size:10px;color:var(--g5);line-height:1.9}
+.rbdg{display:inline-block;background:var(--gr2);color:#fff;font-size:9px;font-weight:700;padding:1px 7px;border-radius:8px;margin-left:6px}
+
+/* DEDUCTION GRID */
+.dgrid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.ditem{background:var(--g1);border:1.5px solid var(--g2);border-radius:10px;padding:14px}
+.ditem label{font-size:12px;font-weight:700;margin-bottom:5px;display:flex;align-items:center;gap:6px}
+.lim{background:var(--nv);color:#fff;font-size:9px;font-weight:600;padding:1px 7px;border-radius:8px}
+
+/* TAX ANALYSIS */
+.ana-hero{background:linear-gradient(135deg,var(--nv),var(--nv2));border-radius:var(--r);padding:22px 26px;margin-bottom:18px;color:#fff;position:relative;overflow:hidden}
+.ana-hero::after{content:'📊';position:absolute;right:20px;top:-5px;font-size:60px;opacity:.08}
+.ana-hero h3{color:var(--or2);font-size:15px;font-weight:700;margin-bottom:14px}
+.ana-body{font-family:'Noto Sans Telugu',sans-serif;font-size:13px;line-height:2;color:#B8CCE8;white-space:pre-line}
+.tc{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:18px}
+.tb{border-radius:var(--r);padding:18px}
+.tb.old{background:linear-gradient(135deg,#FFF3F3,#FFE8E8);border:1px solid #FFB8B8}
+.tb.nw{background:linear-gradient(135deg,#EDFAF3,#DFF5EA);border:1px solid #8DD8A8}
+.tb h3{font-size:13px;font-weight:700;margin-bottom:8px}
+.tb.old h3{color:#AA0000}.tb.nw h3{color:var(--gr)}
+.tamt{font-size:26px;font-weight:800}
+.tb.old .tamt{color:#CC0000}.tb.nw .tamt{color:var(--gr)}
+.trows{font-size:11px;color:var(--g4);line-height:2;margin-top:8px}
+.trows div{display:flex;justify-content:space-between;border-bottom:1px dotted var(--g2);padding:1px 0}
+.trows div:last-child{border:none}
+.svbdg{display:inline-flex;align-items:center;gap:5px;background:var(--gr2);color:#fff;padding:5px 12px;border-radius:14px;font-size:11px;font-weight:700;margin-top:10px}
+.recbox{background:linear-gradient(135deg,var(--nv),var(--nv2));color:#fff;border-radius:var(--r);padding:16px 20px;margin-bottom:16px;display:flex;align-items:center;gap:14px}
+.recbox h3{font-size:14px;font-weight:700}
+.recbox p{font-size:12px;color:#8AA4D4;font-family:'Noto Sans Telugu',sans-serif;margin-top:3px}
+.sug-list{display:flex;flex-direction:column;gap:10px}
+.sug{display:flex;gap:12px;border:1px solid var(--g2);border-radius:10px;padding:14px;background:var(--g1);align-items:flex-start}
+.sug .si{font-size:24px;flex-shrink:0}
+.sug-body h4{font-size:13px;font-weight:700;color:var(--nv)}
+.sug-body p{font-size:11px;color:var(--g5);margin-top:3px;font-family:'Noto Sans Telugu',sans-serif;line-height:1.6}
+.sug-sv{text-align:right;flex-shrink:0}
+.sug-sv .sa{color:var(--gr2);font-size:14px;font-weight:700}
+.sug-sv .sl{font-size:10px;color:var(--g4)}
+
+/* ITR PREVIEW */
+.itrw{background:#fff;border:2px solid #BCC8E0;border-radius:4px;overflow:hidden}
+.itrhd{background:linear-gradient(135deg,#003580,#0050C8);color:#fff;padding:18px 24px;text-align:center}
+.itrhd h3{font-size:17px;font-weight:800;letter-spacing:.5px}
+.itrhd p{font-size:11px;opacity:.8;margin-top:3px}
+.isec{padding:14px 22px;border-bottom:1px solid #E4E8F0}
+.isec:last-child{border-bottom:none}
+.istit{font-size:11px;font-weight:800;color:#003580;text-transform:uppercase;letter-spacing:.7px;margin-bottom:10px;padding-bottom:5px;border-bottom:1px solid #E4E8F0}
+.irow{display:flex;justify-content:space-between;align-items:center;padding:5px 0;font-size:12px;border-bottom:1px dotted #EDF0F7}
+.irow:last-child{border:none}
+.irow .lb{color:#3A4A62;flex:1}
+.irow .vl{font-weight:600;color:#003580;min-width:110px;text-align:right}
+.irow .xpl{font-size:10px;color:var(--g4);font-family:'Noto Sans Telugu',sans-serif;max-width:180px;margin-left:8px;line-height:1.4}
+.isub{background:#EEF3FF;padding:7px 10px;border-radius:4px;border:none!important;margin:4px 0}
+.isub .lb{font-weight:700}.isub .vl{font-size:14px}
+.itax{background:#FFF0EE;padding:7px 10px;border-radius:4px;border:none!important;margin:4px 0}
+.itax .vl{color:#CC0000!important;font-size:15px;font-weight:800!important}
+.iref{background:#EDFAF3;padding:7px 10px;border-radius:4px;border:none!important;margin:4px 0}
+.iref .vl{color:var(--gr)!important;font-size:15px;font-weight:800!important}
+.ihdr{background:#F5F8FF;padding:5px 8px;border-radius:3px;font-weight:700;border:none!important}
+.wl{font-size:10px;color:var(--nv2);background:var(--g1);border:1px solid var(--g2);padding:1px 7px;border-radius:8px;cursor:pointer;white-space:nowrap;margin-left:6px;font-family:'Noto Sans Telugu',sans-serif;user-select:none}
+.fbdg2{display:inline-flex;align-items:center;gap:8px;background:linear-gradient(135deg,#003580,#0050C8);color:#fff;padding:8px 18px;border-radius:18px;font-size:13px;font-weight:700;margin-bottom:14px}
+
+/* BUTTONS */
+.btn{padding:11px 24px;border-radius:8px;font-size:13px;font-weight:600;cursor:pointer;border:none;transition:all .2s;font-family:'Inter',sans-serif;display:inline-flex;align-items:center;gap:6px}
+.bp{background:linear-gradient(135deg,var(--or),var(--or2));color:#fff;box-shadow:0 4px 12px rgba(232,101,0,.3)}
+.bp:hover{transform:translateY(-1px)}
+.bs{background:#fff;color:var(--nv);border:1.5px solid var(--g2)}.bs:hover{border-color:var(--nv)}
+.bg2{background:linear-gradient(135deg,var(--gr),var(--gr2));color:#fff;box-shadow:0 4px 12px rgba(19,136,8,.3)}
+.bg2:hover{transform:translateY(-1px)}
+.bgrp{display:flex;gap:10px;margin-top:22px;justify-content:flex-end;align-items:center;flex-wrap:wrap}
+
+@media(max-width:640px){.g2,.g3,.tc,.rcards,.dgrid,.lfts,.ext-rows{grid-template-columns:1fr}.amain{padding:0 12px}.card{padding:18px 16px}}
+.fade{animation:fi .3s ease}
+@keyframes fi{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+@media print{#land,#app .ahd,.pbar,.bgrp,.ticker{display:none}.card{box-shadow:none;border:1px solid #ddd}}
+</style>
+</head>
+<body>
+
+<!-- LANDING -->
+<div id="land">
+<div class="tri"></div>
+<nav class="lnav">
+  <div class="logo">📋</div>
+  <div class="ltit"><h1>ITR సహాయకుడు</h1><p>Document Auto-Extract | AY 2026-27</p></div>
+  <div class="fbdg">🆓 No API Key Required</div>
+</nav>
+<div class="lhero">
+  <div class="lico">🇮🇳</div>
+  <div class="ltag">✅ AIS / Form 16 / 26AS / Broker Statement Auto-Extract</div>
+  <h2 class="lh2">Document Upload చేయండి<br><span>Automatic గా ITR Complete అవుతుంది</span></h2>
+  <p class="lsub">API Key అవసరం లేదు — Browser లోనే PDF Read చేసి, Data Automatically Extract చేస్తుంది</p>
+  <p class="lsub2">PDF.js technology • 100% offline • Zero cost • Zero subscription</p>
+  <div class="lfts">
+    <div class="ft"><div class="fi">📄</div><h4>AIS Auto-Extract</h4><p>Annual Information Statement PDF upload చేస్తే salary, interest, dividend అన్నీ automatic గా తీసుకుంటుంది</p></div>
+    <div class="ft"><div class="fi">📋</div><h4>Form 16 Reader</h4><p>Form 16 Part A & B నుండి gross salary, TDS, HRA automatically extract అవుతుంది</p></div>
+    <div class="ft"><div class="fi">📊</div><h4>26AS Parser</h4><p>Form 26AS నుండి TDS credits, advance tax అన్నీ automatically fill అవుతాయి</p></div>
+    <div class="ft"><div class="fi">📈</div><h4>Broker CG Statement</h4><p>Zerodha, Groww Tax P&L PDF నుండి STCG, LTCG automatically extract అవుతుంది</p></div>
+    <div class="ft"><div class="fi">🧮</div><h4>Auto Tax Analysis</h4><p>Old vs New regime comparison, ఏది మేలో automatic గా Telugu లో వివరిస్తుంది</p></div>
+    <div class="ft"><div class="fi">📄</div><h4>Complete ITR Preview</h4><p>Schedule S, CG, OS, Part D అన్నీ automatically fill అయిన complete ITR preview</p></div>
+  </div>
+  <div class="docs-row">
+    <div class="doc-chip">📄 AIS PDF</div>
+    <div class="doc-chip">📋 Form 16 PDF</div>
+    <div class="doc-chip">📊 Form 26AS PDF</div>
+    <div class="doc-chip">📈 Zerodha Tax P&L</div>
+    <div class="doc-chip">📈 Groww Capital Gains</div>
+    <div class="doc-chip">🏦 Bank Statement PDF</div>
+  </div>
+  <div class="nkbox">
+    <div class="ni">🔒</div>
+    <div>
+      <h4>100% Private — API Key అవసరం లేదు!</h4>
+      <p>మీ PDF files మీ browser లోనే read అవుతాయి. Internet కి వెళ్ళవు. PDF.js library వాడి client-side లోనే text extract చేసి, smart parsers తో data automatically fill చేస్తాం.</p>
+    </div>
+  </div>
+  <button class="btn-start" onclick="startApp()">🚀 Documents Upload చేయండి</button>
+</div>
+</div>
+
+<!-- APP -->
+<div id="app" class="hidden">
+<div class="tri"></div>
+<div class="ahd">
+  <div class="ahd-i">
+    <div class="logo" style="width:40px;height:40px;font-size:20px">📋</div>
+    <div class="ltit"><h1>ITR సహాయకుడు</h1><p>AY 2026-27 | FY 2025-26</p></div>
+    <div class="napib">🆓 No API — PDF.js Powered</div>
+  </div>
+</div>
+<div class="pbar"><div class="pinn" id="pbar"></div></div>
+<div class="amain">
+  <div id="ticker" class="ticker hidden">
+    <div class="ti"><div class="tl">New Regime Tax</div><div class="tv" id="tnw">₹0</div></div>
+    <div class="ti"><div class="tl">Old Regime Tax</div><div class="tv" id="tol">₹0</div></div>
+    <div class="ti"><div class="tl">Better Option</div><div id="tbst" class="tbst nw">—</div></div>
+    <div class="ti"><div class="tl">You Save</div><div class="tv" id="tsv" style="color:var(--gr2)">₹0</div></div>
+  </div>
+  <div id="mc" class="fade"></div>
+</div>
+</div>
+
+<script>
+// PDF.js worker setup - works for file:// and http://
+try{
+  pdfjsLib.GlobalWorkerOptions.workerSrc='https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+}catch(e){}
+
+// ── CONFIG ──────────────────────────────────────────────────
+const CFG={
+  NEW:{slabs:[{l:400000,r:0},{l:800000,r:.05},{l:1200000,r:.1},{l:1600000,r:.15},{l:2000000,r:.2},{l:2400000,r:.25},{l:Infinity,r:.3}],std:75000,rl:1200000,rm:60000},
+  OLD:{slabs:[{l:250000,r:0},{l:500000,r:.05},{l:1000000,r:.2},{l:Infinity,r:.3}],std:50000,rl:500000,rm:12500},
+  CESS:.04,LX:125000,LR:.125,SR:.20
+};
+const STEPS=[{l:'Upload'},{l:'Review & Edit'},{l:'Analysis'},{l:'ITR Preview'}];
+
+// ── STATE ───────────────────────────────────────────────────
+const S={
+  scr:0, regime:'new',
+  files:[],
+  extracted:{},
+  per:{name:'',pan:'',dob:'',mobile:'',email:'',addr:''},
+  emp:{name:'',pan:'',tan:''},
+  sal:{gross:0,basic:0,hraR:0,profT:0,eNPS:0},
+  hra:{rent:0,metro:false},
+  tds:{emp:0,int:0,div:0,oth:0}, adv:0,
+  stcg:{eq:0,oth:0}, ltcg:{eq:0,pr:0,gd:0},
+  div:{dom:0,for:0}, biz:{type:'none',to:0,pr:0},
+  int:{sav:0,fd:0,oth:0},
+  ded:{ppf:0,elss:0,lic:0,epf:0,npsE:0,hPr:0,tuit:0,fd5:0,hlS:0,hlP:0,pSr:false,npsX:0,hInt:0,g80:0,edu:0},
+  bank:{acc:'',ifsc:'',bnm:''},
+  res:null
+};
+
+// ── UTILS ───────────────────────────────────────────────────
+const f=n=>'₹'+Math.round(n||0).toLocaleString('en-IN');
+const gv=id=>parseFloat(document.getElementById(id)?.value)||0;
+const gs=id=>document.getElementById(id)?.value||'';
+const gc=id=>document.getElementById(id)?.checked||false;
+const ge=id=>document.getElementById(id);
+const pa=s=>{if(!s)return 0;return parseFloat(String(s).replace(/[,\s₹]/g,''))||0;};
+
+// ── PDF TEXT EXTRACTION ─────────────────────────────────────
+async function extractPDFText(file){
+  try{
+    const ab=await file.arrayBuffer();
+    const pdf=await pdfjsLib.getDocument({data:ab}).promise;
+    let txt='';
+    for(let i=1;i<=pdf.numPages;i++){
+      const pg=await pdf.getPage(i);
+      const ct=await pg.getTextContent();
+      txt+=ct.items.map(x=>x.str).join(' ')+'\n';
+    }
+    return txt;
+  }catch(e){return '';}
+}
+
+// ── DOCUMENT PARSERS ─────────────────────────────────────────
+function detectDocType(txt){
+  const t=txt.toLowerCase();
+  if(t.includes('annual information statement')||t.includes('insight')||t.includes('ais')) return 'AIS';
+  if(t.includes('form 26as')||t.includes('annual tax statement')||t.includes('part a')){
+    if(t.includes('tds')) return '26AS';
+  }
+  if(t.includes('form no.16')||t.includes('form 16')||t.includes('certificate under section 203')||t.includes('part b'&&'salary')) return 'FORM16';
+  if(t.includes('tax p&l')||t.includes('capital gains')||t.includes('zerodha')||t.includes('groww')||t.includes('coin')||t.includes('kite')) return 'BROKER';
+  if(t.includes('payslip')||t.includes('pay slip')||t.includes('salary slip')) return 'SALARYSLIP';
+  if(t.includes('bank statement')||t.includes('account statement')||t.includes('fd interest')||t.includes('fixed deposit')) return 'BANK';
+  return 'UNKNOWN';
+}
+
+function findAmt(txt, patterns){
+  for(const pat of patterns){
+    const re=new RegExp(pat,'i');
+    const m=txt.match(re);
+    if(m){
+      for(let i=m.length-1;i>=1;i--){
+        const v=pa(m[i]);
+        if(v>0) return v;
+      }
+    }
+  }
+  return 0;
+}
+
+function parseAIS(txt){
+  const d={};
+  // Salary
+  d.gross = findAmt(txt,[
+    'salary[^\\d]*(\\d[\\d,]+)',
+    'salary income[^\\d]*(\\d[\\d,]+)',
+    'sft-001[^\\d]*(\\d[\\d,]+)',
+  ]);
+  // Savings interest
+  d.savInt = findAmt(txt,[
+    'interest from savings[^\\d]*(\\d[\\d,]+)',
+    'savings bank interest[^\\d]*(\\d[\\d,]+)',
+    'sft-016[^\\d]*(\\d[\\d,]+)',
+  ]);
+  // FD interest
+  d.fdInt = findAmt(txt,[
+    'interest from deposit[^\\d]*(\\d[\\d,]+)',
+    'interest on fixed deposit[^\\d]*(\\d[\\d,]+)',
+    'fd interest[^\\d]*(\\d[\\d,]+)',
+    'sft-015[^\\d]*(\\d[\\d,]+)',
+  ]);
+  // Dividend
+  d.divDom = findAmt(txt,[
+    'dividend[^\\d]*(\\d[\\d,]+)',
+    'sft-013[^\\d]*(\\d[\\d,]+)',
+  ]);
+  // TDS on salary
+  d.tdsSal = findAmt(txt,[
+    'tds.*?salary[^\\d]*(\\d[\\d,]+)',
+    'tax deducted.*?salary[^\\d]*(\\d[\\d,]+)',
+  ]);
+  // TDS on interest
+  d.tdsInt = findAmt(txt,[
+    'tds.*?interest[^\\d]*(\\d[\\d,]+)',
+    'tds.*?deposit[^\\d]*(\\d[\\d,]+)',
+  ]);
+  // PAN
+  const panM=txt.match(/[A-Z]{5}[0-9]{4}[A-Z]/);
+  if(panM) d.pan=panM[0];
+  // Name - common AIS format
+  const nmM=txt.match(/name\s*[:\-]?\s*([A-Z][A-Za-z\s]+?)(?:\s+pan|\s+address|\n)/i);
+  if(nmM) d.name=nmM[1].trim();
+  return d;
+}
+
+function parse26AS(txt){
+  const d={};
+  // TDS on salary - Part A
+  d.tdsSal = findAmt(txt,[
+    'part a[\\s\\S]{0,500}?total[^\\d]*(\\d[\\d,]+)',
+    'tds.*?salary[^\\d]*(\\d[\\d,]+)',
+    'amount of tax deducted[^\\d]*(\\d[\\d,]+)',
+  ]);
+  // TDS on other income - Part B
+  d.tdsInt = findAmt(txt,[
+    'part b[\\s\\S]{0,500}?total[^\\d]*(\\d[\\d,]+)',
+    'tds.*?interest[^\\d]*(\\d[\\d,]+)',
+  ]);
+  // Advance tax - Part C
+  d.advTax = findAmt(txt,[
+    'part c[^\\d]*(\\d[\\d,]+)',
+    'advance tax[^\\d]*(\\d[\\d,]+)',
+  ]);
+  // Employer TAN & name
+  const tanM=txt.match(/tan[^:]*:?\s*([A-Z]{4}[0-9]{5}[A-Z])/i);
+  if(tanM) d.tan=tanM[1];
+  const panM=txt.match(/[A-Z]{5}[0-9]{4}[A-Z]/);
+  if(panM) d.pan=panM[0];
+  return d;
+}
+
+function parseForm16(txt){
+  const d={};
+  // Gross salary - multiple patterns
+  d.gross = findAmt(txt,[
+    'gross salary[^\\d]*(\\d[\\d,]+)',
+    'income chargeable under.*?salaries[^\\d]*(\\d[\\d,]+)',
+    '(?:total|gross).*?salary.*?(\\d[\\d,]+)',
+    '1[^\\d]*(\\d[\\d,]+)(?=.*standard deduction)',
+  ]);
+  // Basic
+  d.basic = findAmt(txt,[
+    'basic salary[^\\d]*(\\d[\\d,]+)',
+    'basic pay[^\\d]*(\\d[\\d,]+)',
+  ]);
+  // HRA
+  d.hraR = findAmt(txt,[
+    'house rent allowance[^\\d]*(\\d[\\d,]+)',
+    'hra[^\\d]*(\\d[\\d,]+)',
+  ]);
+  // HRA exemption
+  d.hraEx = findAmt(txt,[
+    'hra exemption[^\\d]*(\\d[\\d,]+)',
+    'exemption.*?hra[^\\d]*(\\d[\\d,]+)',
+    'amount of hra[^\\d]*(\\d[\\d,]+)',
+  ]);
+  // Professional tax
+  d.profT = findAmt(txt,[
+    'professional tax[^\\d]*(\\d[\\d,]+)',
+    'prof.*?tax[^\\d]*(\\d[\\d,]+)',
+  ]);
+  // TDS
+  d.tdsSal = findAmt(txt,[
+    'amount of tax deducted[^\\d]*(\\d[\\d,]+)',
+    'total tax deducted[^\\d]*(\\d[\\d,]+)',
+    'tax deducted at source[^\\d]*(\\d[\\d,]+)',
+    'tds[^\\d]*(\\d[\\d,]+)',
+  ]);
+  // Employer details
+  const empPanM=txt.match(/employer.*?pan[^:]*:?\s*([A-Z]{5}[0-9]{4}[A-Z])/i);
+  if(empPanM) d.empPan=empPanM[1];
+  const empNmM=txt.match(/name.*?employer[^:]*:?\s*([A-Z][A-Za-z\s&.,]+?)(?:\n|address|tan)/i);
+  if(empNmM) d.empName=empNmM[1].trim();
+  const tanM=txt.match(/TAN[^:]*:?\s*([A-Z]{4}[0-9]{5}[A-Z])/);
+  if(tanM) d.tan=tanM[1];
+  // Employee PAN
+  const panM=txt.match(/employee.*?pan[^:]*:?\s*([A-Z]{5}[0-9]{4}[A-Z])/i);
+  if(panM) d.pan=panM[0];
+  // Name
+  const nmM=txt.match(/name.*?employee[^:]*:?\s*([A-Z][A-Za-z\s]+?)(?:\n|pan|address)/i);
+  if(nmM) d.name=nmM[1].trim();
+  // EPF
+  d.epf = findAmt(txt,[
+    'provident fund[^\\d]*(\\d[\\d,]+)',
+    'epf[^\\d]*(\\d[\\d,]+)',
+  ]);
+  return d;
+}
+
+function parseBroker(txt){
+  const d={};
+  // STCG equity
+  d.stcgEq = findAmt(txt,[
+    'short.?term.*?equity[^\\d]*(\\d[\\d,]+)',
+    'stcg.*?equity[^\\d]*(\\d[\\d,]+)',
+    'short.?term.*?(?:gain|profit)[^\\d]*(\\d[\\d,]+)',
+    'stcg[^\\d]*(\\d[\\d,]+)',
+  ]);
+  // LTCG equity
+  d.ltcgEq = findAmt(txt,[
+    'long.?term.*?equity[^\\d]*(\\d[\\d,]+)',
+    'ltcg.*?equity[^\\d]*(\\d[\\d,]+)',
+    'long.?term.*?(?:gain|profit)[^\\d]*(\\d[\\d,]+)',
+    'ltcg[^\\d]*(\\d[\\d,]+)',
+  ]);
+  // STCG other
+  d.stcgOth = findAmt(txt,[
+    'short.?term.*?(?:debt|other|bond)[^\\d]*(\\d[\\d,]+)',
+    'stcg.*?(?:debt|other)[^\\d]*(\\d[\\d,]+)',
+  ]);
+  return d;
+}
+
+function parseBank(txt){
+  const d={};
+  d.savInt = findAmt(txt,[
+    'interest credit[^\\d]*(\\d[\\d,]+)',
+    'savings.*?interest[^\\d]*(\\d[\\d,]+)',
+    'interest.*?credited[^\\d]*(\\d[\\d,]+)',
+  ]);
+  d.fdInt = findAmt(txt,[
+    'fd.*?interest[^\\d]*(\\d[\\d,]+)',
+    'fixed deposit.*?interest[^\\d]*(\\d[\\d,]+)',
+    'tdr.*?interest[^\\d]*(\\d[\\d,]+)',
+  ]);
+  const accM=txt.match(/account.*?(?:no|number)[^:]*:?\s*(\d{9,18})/i);
+  if(accM) d.acc=accM[1];
+  const ifscM=txt.match(/ifsc[^:]*:?\s*([A-Z]{4}0[A-Z0-9]{6})/i);
+  if(ifscM) d.ifsc=ifscM[1];
+  const bnkM=txt.match(/(?:bank|branch)[^:]*:?\s*([A-Z][A-Za-z\s]+?)(?:\n|ifsc|account)/i);
+  if(bnkM) d.bankName=bnkM[1].trim();
+  return d;
+}
+
+function parseDoc(txt, fname){
+  const dtype=detectDocType(txt);
+  let result={docType:dtype, raw:{}};
+  if(dtype==='AIS') result.raw=parseAIS(txt);
+  else if(dtype==='26AS') result.raw=parse26AS(txt);
+  else if(dtype==='FORM16') result.raw=parseForm16(txt);
+  else if(dtype==='BROKER') result.raw=parseBroker(txt);
+  else if(dtype==='BANK') result.raw=parseBank(txt);
+  else{
+    // Try all parsers and merge
+    const ais=parseAIS(txt), f16=parseForm16(txt), bk=parseBank(txt), bkr=parseBroker(txt);
+    result.raw={...ais,...f16,...bk,...bkr};
+    result.docType='AUTO';
+  }
+  return result;
+}
+
+function mergeExtracted(all){
+  const m={};
+  for(const r of all){
+    const d=r.raw;
+    if(d.gross>0) m.gross=(m.gross||0)+d.gross;
+    if(d.basic>0) m.basic=d.basic;
+    if(d.hraR>0) m.hraR=d.hraR;
+    if(d.hraEx>0) m.hraEx=d.hraEx;
+    if(d.profT>0) m.profT=d.profT;
+    if(d.tdsSal>0) m.tdsSal=(m.tdsSal||0)+d.tdsSal;
+    if(d.tdsInt>0) m.tdsInt=(m.tdsInt||0)+d.tdsInt;
+    if(d.advTax>0) m.advTax=(m.advTax||0)+d.advTax;
+    if(d.savInt>0) m.savInt=(m.savInt||0)+d.savInt;
+    if(d.fdInt>0) m.fdInt=(m.fdInt||0)+d.fdInt;
+    if(d.divDom>0) m.divDom=(m.divDom||0)+d.divDom;
+    if(d.stcgEq>0) m.stcgEq=(m.stcgEq||0)+d.stcgEq;
+    if(d.stcgOth>0) m.stcgOth=(m.stcgOth||0)+d.stcgOth;
+    if(d.ltcgEq>0) m.ltcgEq=(m.ltcgEq||0)+d.ltcgEq;
+    if(d.epf>0) m.epf=d.epf;
+    if(d.pan) m.pan=d.pan;
+    if(d.name) m.name=d.name;
+    if(d.empName) m.empName=d.empName;
+    if(d.empPan) m.empPan=d.empPan;
+    if(d.tan) m.tan=d.tan;
+    if(d.acc) m.acc=d.acc;
+    if(d.ifsc) m.ifsc=d.ifsc;
+    if(d.bankName) m.bankName=d.bankName;
+  }
+  return m;
+}
+
+function applyExtracted(m){
+  if(m.gross>0){S.sal.gross=m.gross;S.sal.basic=m.basic||Math.round(m.gross*.4);S.sal.hraR=m.hraR||0;S.sal.profT=m.profT||0;}
+  if(m.hraEx>0) S.hra.hraExForm16=m.hraEx;
+  if(m.tdsSal>0) S.tds.emp=m.tdsSal;
+  if(m.tdsInt>0) S.tds.int=m.tdsInt;
+  if(m.advTax>0) S.adv=m.advTax;
+  if(m.savInt>0) S.int.sav=m.savInt;
+  if(m.fdInt>0) S.int.fd=m.fdInt;
+  if(m.divDom>0){S.div.dom=m.divDom;}
+  if(m.stcgEq>0) S.stcg.eq=m.stcgEq;
+  if(m.stcgOth>0) S.stcg.oth=m.stcgOth;
+  if(m.ltcgEq>0) S.ltcg.eq=m.ltcgEq;
+  if(m.epf>0) S.ded.epf=m.epf;
+  if(m.pan) S.per.pan=m.pan;
+  if(m.name) S.per.name=m.name;
+  if(m.empName) S.emp.name=m.empName;
+  if(m.empPan) S.emp.pan=m.empPan;
+  if(m.tan) S.emp.tan=m.tan;
+  if(m.acc) S.bank.acc=m.acc;
+  if(m.ifsc) S.bank.ifsc=m.ifsc;
+  if(m.bankName) S.bank.bnm=m.bankName;
+  // Auto-enable income types
+  if(S.sal.gross>0) S.types={sal:true,stcg:S.stcg.eq>0||S.stcg.oth>0,ltcg:S.ltcg.eq>0||S.ltcg.pr>0,div:S.div.dom>0,biz:false,int:S.int.sav>0||S.int.fd>0};
+}
+S.types={sal:true,stcg:false,ltcg:false,div:false,biz:false,int:false};
+
+// ── TAX ENGINE ───────────────────────────────────────────────
+function slabTax(inc,slabs){let t=0,p=0;for(const s of slabs){if(inc<=p)break;t+=Math.min(inc-p,s.l-p)*s.r;p=s.l;}return t;}
+function hraCalc(sl,h){if(!sl.hraR||!h.rent)return 0;return Math.max(0,Math.min(sl.hraR,h.rent-.1*sl.basic,sl.basic*(h.metro?.5:.4)));}
+function calcTax(S2,regime){
+  const cfg=regime==='new'?CFG.NEW:CFG.OLD,isN=regime==='new';
+  const gross=S2.sal.gross||0,std=Math.min(gross,cfg.std),pt=Math.min(2500,S2.sal.profT||0);
+  const hEx=isN?0:hraCalc(S2.sal,S2.hra),eNPS=S2.sal.eNPS||0;
+  const salNet=Math.max(0,gross-std-pt-hEx-eNPS);
+  const stEq=S2.types.stcg?(S2.stcg.eq||0):0,stOth=S2.types.stcg?(S2.stcg.oth||0):0;
+  const ltEqG=S2.types.ltcg?(S2.ltcg.eq||0):0,ltEx=Math.min(ltEqG,CFG.LX),ltEqT=Math.max(0,ltEqG-ltEx);
+  const ltPr=S2.types.ltcg?((S2.ltcg.pr||0)+(S2.ltcg.gd||0)):0;
+  const div=S2.types.div?((S2.div.dom||0)+(S2.div.for||0)):0;
+  const biz=S2.types.biz&&S2.biz.type!=='none'?(S2.biz.pr||0):0;
+  const savI=S2.types.int?(S2.int.sav||0):0,fdI=S2.types.int?(S2.int.fd||0):0,othI=S2.types.int?(S2.int.oth||0):0;
+  const regInc=salNet+stOth+div+biz+savI+fdI+othI;
+  let totDed=0,dedMap={};
+  const npsX=isN?Math.min(50000,S2.ded.npsX||0):0;
+  if(!isN){
+    const c80=Math.min(150000,(S2.ded.ppf||0)+(S2.ded.elss||0)+(S2.ded.lic||0)+(S2.ded.epf||0)+(S2.ded.npsE||0)+(S2.ded.hPr||0)+(S2.ded.tuit||0)+(S2.ded.fd5||0));
+    const d80s=Math.min(25000,S2.ded.hlS||0),d80p=S2.ded.pSr?Math.min(50000,S2.ded.hlP||0):Math.min(25000,S2.ded.hlP||0);
+    const cNPS=Math.min(50000,S2.ded.npsX||0),cTTA=Math.min(10000,savI),cHI=Math.min(200000,S2.ded.hInt||0);
+    dedMap={'80C':c80,'80D Self':d80s,'80D Parents':d80p,'NPS 80CCD(1B)':cNPS,'80TTA':cTTA,'24(b) Home Loan':cHI,'80G Donation':S2.ded.g80||0,'80E Edu Loan':S2.ded.edu||0};
+    if(hEx>0)dedMap['HRA Exemption 10(13A)']=hEx;
+    totDed=Object.values(dedMap).reduce((a,b)=>a+b,0);
+  }
+  const txReg=Math.max(0,regInc-totDed-npsX);
+  let sT=slabTax(txReg,cfg.slabs);
+  if(txReg<=cfg.rl)sT=Math.max(0,sT-Math.min(sT,cfg.rm));
+  else{const ex=txReg-cfg.rl;if(sT>ex)sT=ex;}
+  const stTax=stEq*CFG.SR,ltETax=ltEqT*CFG.LR,ltPTax=ltPr*CFG.LR;
+  const totI=txReg+stEq+ltEqT+ltPr,totTB=sT+stTax+ltETax+ltPTax;
+  let sur=0;if(totI>5000000)sur=totTB*(totI>20000000?.25:totI>10000000?.15:.10);
+  const cess=Math.round((totTB+sur)*CFG.CESS),totTax=Math.round(totTB+sur+cess);
+  const paid=(S2.tds.emp||0)+(S2.tds.int||0)+(S2.tds.div||0)+(S2.tds.oth||0)+(S2.adv||0);
+  const c80used=Math.min(150000,(S2.ded.ppf||0)+(S2.ded.elss||0)+(S2.ded.lic||0)+(S2.ded.epf||0)+(S2.ded.npsE||0)+(S2.ded.hPr||0)+(S2.ded.tuit||0)+(S2.ded.fd5||0));
+  return{gross,std,pt,hEx,eNPS,salNet,stEq,stOth,stTax,ltEqG,ltEx,ltEqT,ltETax,ltPr,ltPTax,div,biz,savI,fdI,othI,regInc,totDed,dedMap,npsX,txReg,sT,sur,cess,totTax,paid,due:totTax-paid,gti:regInc+stEq+ltEqT+ltPr,c80used};
+}
+function itrForm(S2){
+  const hCG=S2.types.stcg||S2.types.ltcg,hBiz=S2.types.biz&&S2.biz.type!=='none';
+  if(hBiz){if((S2.biz.type==='44AD'||S2.biz.type==='44ADA')&&!hCG)return'ITR-4 (Sugam)';return'ITR-3';}
+  if(hCG)return'ITR-2';return'ITR-1 (Sahaj)';
+}
+
+// ── NAVIGATION ───────────────────────────────────────────────
+function startApp(){ge('land').classList.add('hidden');ge('app').classList.remove('hidden');goStep(0);}
+function goStep(n){
+  S.scr=n;
+  ge('pbar').innerHTML=STEPS.map((st,i)=>{const c=i<n?'don':i===n?'act':'';return`<div class="psw"><div class="pc ${c}">${i<n?'✓':i+1}</div><div class="pl ${c}">${st.l}</div></div>${i<STEPS.length-1?`<div class="pline ${i<n?'don':''}"></div>`:''}`}).join('');
+  ge('mc').innerHTML=render(n);ge('mc').className='fade';
+  if(n>0)ge('ticker').classList.remove('hidden');
+  updateTicker();window.scrollTo(0,0);
+}
+function render(n){return[rUpload,rReview,rAnalysis,rPreview][n]();}
+function updateTicker(){
+  try{const rN=calcTax(S,'new'),rO=calcTax(S,'old');ge('tnw').textContent=f(rN.totTax);ge('tol').textContent=f(rO.totTax);const sv=Math.abs(rN.totTax-rO.totTax);ge('tsv').textContent=f(sv);const b=ge('tbst');if(rN.totTax<=rO.totTax){b.textContent='🆕 New Regime';b.className='tbst b';}else{b.textContent='🏛️ Old Regime';b.className='tbst ol';}}catch(e){}
+}
+function oninp(){setTimeout(updateTicker,100);}
+function why(id){const el=ge(id);if(el)el.classList.toggle('open');}
+function setReg(r){S.regime=r;document.querySelectorAll('.rcard').forEach(c=>c.classList.toggle('on',c.dataset.r===r));}
+
+// ── STEP 0: UPLOAD ───────────────────────────────────────────
+function rUpload(){
+  const docTypeLabel={AIS:'📊 AIS',FORM16:'📋 Form 16','26AS':'📊 26AS',BROKER:'📈 Broker CG',BANK:'🏦 Bank Stmt',SALARYSLIP:'💼 Salary Slip',AUTO:'🔍 Auto',UNKNOWN:'❓ Unknown'};
+  const fHTML=S.files.length?`<div class="flist">${S.files.map((f2,i)=>`<div class="fitem"><div class="fi2">📄</div><div class="fn"><div class="fname">${f2.name}</div><div class="fst">${(f2.size/1024).toFixed(1)} KB • ${docTypeLabel[f2.docType]||'PDF'}</div></div><span class="fstatus ${f2.status==='ok'?'ok':f2.status==='proc'?'proc':'err'}">${f2.status==='ok'?'✅ Extracted':f2.status==='proc'?'⏳ Processing':'❌ Error'}</span><span class="frm" onclick="rmFile(${i})">✕</span></div>`).join('')}</div>`:'';
+  const extHTML='';
+  return`<div class="card">
+  <div class="chd"><div class="cic">📤</div><div class="ctt"><h2>Documents Upload</h2><p>AIS, Form 16, 26AS, Broker Statement — Auto Extract చేస్తాం</p></div></div>
+  <div class="ib"><div class="te">
+  ✅ <b>AIS PDF</b> — incometax.gov.in → AIS → Download PDF<br>
+  🔑 <b>AIS Password = మీ Date of Birth</b> in DDMMYYYY format (e.g., 01011990)<br>
+  ✅ <b>Form 16 PDF</b> — Employer ఇచ్చే TDS certificate Part A + Part B<br>
+  ✅ <b>Form 26AS PDF</b> — incometax.gov.in → View 26AS → Download<br>
+  ✅ <b>Broker Tax P&L</b> — Zerodha Console/Groww Reports → Tax P&L → Download PDF<br>
+  ✅ <b>Bank Statement</b> — FD interest, savings interest కోసం
+  </div></div>
+  <div style="background:linear-gradient(135deg,#FFF7EF,#FFEDDA);border:1.5px solid #FFCF96;border-radius:10px;padding:14px 18px;margin-bottom:14px;display:flex;align-items:flex-start;gap:12px">
+    <div style="font-size:24px">🔑</div>
+    <div>
+      <div style="font-size:13px;font-weight:700;color:#7A3800;margin-bottom:4px">PDF Passwords — ముందే తయారుగా ఉంచుకోండి!</div>
+      <div style="font-size:11px;color:#7A3800;font-family:'Noto Sans Telugu',sans-serif;line-height:1.8">
+        📊 <b>AIS / 26AS PDF:</b> మీ Date of Birth → DDMMYYYY format (e.g., 01Jan1990 → <b>01011990</b>)<br>
+        📋 <b>Form 16 PDF:</b> Employer ఇచ్చే password (usually DOB or PAN)<br>
+        🏦 <b>Bank Statement:</b> Usually Account number last 4 digits or DOB<br>
+        ⚡ Upload చేసిన వెంటనే password prompt వస్తుంది — ready గా ఉంచుకోండి!
+      </div>
+    </div>
+  </div>
+  <div class="dz" id="dz" onclick="trigUp()" ondragover="dragOv(event)" ondragleave="dragLv(event)" ondrop="dropF(event)">
+    <div class="di">📁</div><h3>PDFs ఇక్కడ Drop చేయండి లేదా Click చేయండి</h3>
+    <p>Multiple files ఒకేసారి — Auto detect అవుతుంది</p>
+    <div class="dtypes"><span class="dtype">📊 AIS PDF</span><span class="dtype">📋 Form 16</span><span class="dtype">📊 26AS</span><span class="dtype">📈 Broker CG</span><span class="dtype">🏦 Bank Stmt</span></div>
+  </div>
+  <input type="file" id="fi" multiple accept=".pdf" style="display:none" onchange="hFiles(event)">
+  <div id="fileList" style="margin-top:14px"></div>
+  <div id="extractSummary" class="hidden"></div>
+  <div id="noFilesMsg" style="text-align:center;color:#8090B0;font-size:12px;padding:8px;font-family:'Noto Sans Telugu',sans-serif">👆 PDF files upload చేయండి</div>
+  <div class="bgrp">
+    <button class="btn bs" onclick="skipToManual()">✏️ Manual Entry</button>
+    <button class="btn bp" id="proceedBtn" onclick="goStep(1)">Review & Edit Data →</button>
+  </div></div>`;
+}
+
+function buildExtractSummary(){
+  const m=S.extracted;
+  if(!Object.keys(m).length)return'';
+  const rows=[];
+  if(m.gross>0)rows.push({k:'Gross Salary',v:f(m.gross)});
+  if(m.tdsSal>0)rows.push({k:'TDS on Salary',v:f(m.tdsSal)});
+  if(m.tdsInt>0)rows.push({k:'TDS on Interest',v:f(m.tdsInt)});
+  if(m.savInt>0)rows.push({k:'Savings Interest',v:f(m.savInt)});
+  if(m.fdInt>0)rows.push({k:'FD Interest',v:f(m.fdInt)});
+  if(m.divDom>0)rows.push({k:'Dividend',v:f(m.divDom)});
+  if(m.stcgEq>0)rows.push({k:'STCG Equity',v:f(m.stcgEq)});
+  if(m.ltcgEq>0)rows.push({k:'LTCG Equity',v:f(m.ltcgEq)});
+  if(m.epf>0)rows.push({k:'EPF (80C)',v:f(m.epf)});
+  if(m.pan)rows.push({k:'PAN',v:m.pan});
+  if(!rows.length)return'';
+  return`<div class="ext-box"><h4>✨ Automatically Extracted Data:</h4><div class="ext-rows">${rows.map(r=>`<div class="ext-row hi"><span class="ek">${r.k}</span><span class="ev">${r.v}</span></div>`).join('')}</div></div>`;
+}
+
+function skipToManual(){S.files=[];S.extracted={};goStep(1);}
+function trigUp(){ge('fi')?.click();}
+function dragOv(e){e.preventDefault();ge('dz')?.classList.add('over');}
+function dragLv(e){ge('dz')?.classList.remove('over');}
+async function dropF(e){e.preventDefault();ge('dz')?.classList.remove('over');await addFiles(Array.from(e.dataTransfer.files));}
+async function hFiles(e){await addFiles(Array.from(e.target.files));}
+function rmFile(i){S.files.splice(i,1);ge('mc').innerHTML=rUpload();}
+
+const fileStore={};let fileCounter=0;
+
+async function addFiles(files){
+  for(const file of files){
+    if(file.size>25*1024*1024){alert(file.name+': Too large (max 25MB)');continue;}
+    if(!file.name.toLowerCase().endsWith('.pdf')&&!file.type.includes('pdf')){alert('Only PDF files supported');continue;}
+    const id='f'+(++fileCounter);
+    fileStore[id]=file;
+    const li=document.createElement('div');
+    li.id='fcard_'+id;
+    li.innerHTML=buildFileCard(id,file.name,file.size,'pending','');
+    const fl=ge('fileList');
+    if(fl){fl.appendChild(li);}
+    ge('noFilesMsg')&&ge('noFilesMsg').classList.add('hidden');
+    ge('proceedBtn')&&ge('proceedBtn').classList.remove('hidden');
+  }
+}
+
+function buildFileCard(id,name,size,state,msg){
+  const sizeStr=(size/1024).toFixed(1)+' KB';
+  const stateHTML={
+    pending:`<span style="background:#EEF3FF;color:#1A4494;font-size:11px;font-weight:700;padding:3px 10px;border-radius:8px">⏳ Ready to Extract</span>`,
+    proc:`<span style="background:#FFF7EF;color:#E86500;font-size:11px;font-weight:700;padding:3px 10px;border-radius:8px;animation:blink 1s infinite">⏳ Extracting...</span>`,
+    ok:`<span style="background:#EDFAF3;color:#1BA83A;font-size:11px;font-weight:700;padding:3px 10px;border-radius:8px">✅ Extracted!</span>`,
+    err:`<span style="background:#FFF0EE;color:#CC0000;font-size:11px;font-weight:700;padding:3px 10px;border-radius:8px">❌ ${msg}</span>`
+  }[state]||'';
+  return \`<div style="border:1.5px solid #DDE4F5;border-radius:10px;padding:14px 16px;margin-bottom:10px;background:#fff">
+    <div style="display:flex;align-items:center;gap:10px;margin-bottom:12px">
+      <span style="font-size:22px">📄</span>
+      <div style="flex:1"><div style="font-size:13px;font-weight:600;color:#0A1628;word-break:break-all">\${name}</div><div style="font-size:11px;color:#8090B0">\${sizeStr}</div></div>
+      \${stateHTML}
+      <span onclick="removeFileCard('\${id}')" style="color:#C62828;cursor:pointer;font-size:18px;padding:2px 6px;font-weight:700">✕</span>
+    </div>
+    <div style="background:#FFF7EF;border-radius:8px;padding:12px;border:1px solid #FFCF96" id="pwdBox_\${id}">
+      <div style="font-size:12px;font-weight:700;color:#7A3800;margin-bottom:4px">🔑 PDF Password Enter చేయండి</div>
+      <div style="font-size:11px;color:#A05000;margin-bottom:8px;line-height:1.8;font-family:'Noto Sans Telugu',sans-serif">
+        📊 AIS / 26AS: మీ Date of Birth → <span style="font-family:monospace;font-weight:700;font-size:13px">DDMMYYYY</span> format<br>
+        &nbsp;&nbsp;Example: Jan 1, 1990 born → <span style="font-family:monospace;font-weight:700;font-size:13px;background:#fff;padding:1px 6px;border-radius:4px">01011990</span><br>
+        📋 Form 16: Employer password (mostly DOB format)
+      </div>
+      <div style="display:flex;gap:8px">
+        <input id="pwdinp_\${id}" type="text" placeholder="Password enter చేయండి (e.g. 01011990)" 
+          style="flex:1;border:1.5px solid #FFCF96;border-radius:6px;padding:10px 14px;font-size:15px;font-family:monospace;outline:none;background:#fff;color:#0A1628"
+          onkeydown="if(event.key==='Enter')doExtract('\${id}')">
+        <button onclick="doExtract('\${id}')" style="background:linear-gradient(135deg,#E86500,#FF8C35);color:#fff;border:none;border-radius:8px;padding:10px 20px;font-size:14px;font-weight:700;cursor:pointer;white-space:nowrap">🔓 Extract</button>
+      </div>
+    </div>
+  </div>\`;
+}
+
+function removeFileCard(id){
+  const el=ge('fcard_'+id);if(el)el.remove();
+  delete fileStore[id];
+}
+
+async function doExtract(id){
+  const file=fileStore[id];if(!file){alert('File not found — re-upload cheyandi');return;}
+  const pwdEl=ge('pwdinp_'+id);
+  const pwd=pwdEl?pwdEl.value:'';
+  // Show processing state
+  const card=ge('fcard_'+id);
+  if(card) card.innerHTML=buildFileCard(id,file.name,file.size,'proc','');
+  // Extract
+  const txt=await extractPDFText(file,pwd);
+  console.log('Extracted text length:',txt?.length,'preview:',txt?.slice(0,200));
+  if(!txt||txt.startsWith('__ERR__')||txt.trim().length<30){
+    const errMsg=txt?.startsWith('__ERR__')?txt.slice(7,60):'Try with correct password';
+    if(card) card.innerHTML=buildFileCard(id,file.name,file.size,'err',errMsg)+'<div id="pwdBox_retry_'+id+'" style="margin-top:-10px;border:1.5px solid #FFB8B8;border-radius:0 0 10px 10px;padding:12px 16px;background:#FFF5F5"><div style="font-size:11px;color:#AA0000;font-weight:700;margin-bottom:8px">❌ Failed — try again with correct password</div><div style="display:flex;gap:8px"><input id="pwdinp_'+id+'" type="text" placeholder="Try password again" style="flex:1;border:1.5px solid #FFB8B8;border-radius:6px;padding:10px;font-size:15px;font-family:monospace;outline:none"><button onclick="doExtract(''+id+'')" style="background:#CC0000;color:#fff;border:none;border-radius:6px;padding:10px 16px;font-size:13px;font-weight:700;cursor:pointer">Retry</button></div></div>';
+    return;
+  }
+  // Parse
+  const parsed=parseDoc(txt,file.name);
+  if(card) card.innerHTML=buildFileCard(id,file.name,file.size,'ok','');
+  // Merge & apply
+  const allResults=Object.keys(fileStore).map(k=>{const c=ge('fcard_'+k);return c&&c._result;}).filter(Boolean);
+  if(!ge('fcard_'+id)._result) ge('fcard_'+id)._result=parsed;
+  // Apply to state directly
+  const m=parsed.raw||{};
+  if(m.gross>0){S.sal.gross=m.gross;if(!S.sal.basic&&m.gross)S.sal.basic=Math.round(m.gross*.4);}
+  if(m.hraR>0)S.sal.hraR=m.hraR;if(m.profT>0)S.sal.profT=m.profT;
+  if(m.tdsSal>0)S.tds.emp=(S.tds.emp||0)+m.tdsSal;
+  if(m.tdsInt>0)S.tds.int=(S.tds.int||0)+m.tdsInt;
+  if(m.advTax>0)S.adv=(S.adv||0)+m.advTax;
+  if(m.savInt>0)S.int.sav=(S.int.sav||0)+m.savInt;
+  if(m.fdInt>0)S.int.fd=(S.int.fd||0)+m.fdInt;
+  if(m.divDom>0)S.div.dom=(S.div.dom||0)+m.divDom;
+  if(m.stcgEq>0)S.stcg.eq=(S.stcg.eq||0)+m.stcgEq;
+  if(m.ltcgEq>0)S.ltcg.eq=(S.ltcg.eq||0)+m.ltcgEq;
+  if(m.epf>0)S.ded.epf=m.epf;
+  if(m.pan&&!S.per.pan)S.per.pan=m.pan;
+  if(m.name&&!S.per.name)S.per.name=m.name;
+  if(m.empName&&!S.emp.name)S.emp.name=m.empName;
+  if(m.tan&&!S.emp.tan)S.emp.tan=m.tan;
+  S.types={sal:S.sal.gross>0,stcg:S.stcg.eq>0||S.stcg.oth>0,ltcg:S.ltcg.eq>0||S.ltcg.pr>0,div:S.div.dom>0,biz:false,int:S.int.sav>0||S.int.fd>0};
+  updateTicker();
+  // Show summary
+  const sumEl=ge('extractSummary');
+  if(sumEl){
+    const items=[];
+    if(S.sal.gross>0)items.push('💼 Salary: '+f(S.sal.gross));
+    if(S.tds.emp>0)items.push('🏦 TDS: '+f(S.tds.emp));
+    if(S.int.fd>0)items.push('💰 FD Interest: '+f(S.int.fd));
+    if(S.div.dom>0)items.push('📊 Dividend: '+f(S.div.dom));
+    if(S.stcg.eq>0)items.push('📈 STCG: '+f(S.stcg.eq));
+    if(S.ltcg.eq>0)items.push('🏆 LTCG: '+f(S.ltcg.eq));
+    sumEl.innerHTML=items.length?'<div style="background:#EDFAF3;border-radius:8px;padding:12px;margin-top:8px"><div style="font-size:12px;font-weight:700;color:#138808;margin-bottom:6px">✅ Extracted Data:</div>'+items.map(i=>'<div style="font-size:12px;color:#0A5C1E;padding:2px 0">'+i+'</div>').join('')+'</div>':'';
+    sumEl.classList.remove('hidden');
+  }
+}
+
+// ── STEP 1: REVIEW ───────────────────────────────────────────
+function saveRev(){
+  S.per={name:gs('pNm'),pan:gs('pPN'),dob:gs('pDB'),mobile:gs('pMb'),email:gs('pEm'),addr:gs('pAd')};
+  S.emp={name:gs('eNm'),pan:gs('ePN'),tan:gs('eTN')};
+  S.sal={gross:gv('sGr'),basic:gv('sBa'),hraR:gv('sHR'),profT:gv('sPT'),eNPS:gv('sEN')};
+  S.hra={rent:gv('sRt'),metro:gc('sMt')};
+  S.tds={emp:gv('tEm'),int:gv('tIn'),div:gv('tDv'),oth:gv('tOt')};S.adv=gv('tAv');
+  S.stcg={eq:gv('sgEq'),oth:gv('sgOt')};S.ltcg={eq:gv('lgEq'),pr:gv('lgPr'),gd:gv('lgGd')};
+  S.div={dom:gv('dvDm'),for:gv('dvFr')};S.biz={type:gs('bzTy'),to:gv('bzTO'),pr:gv('bzPr')};
+  S.int={sav:gv('inSv'),fd:gv('inFD'),oth:gv('inOt')};
+  S.ded={ppf:gv('dPF'),elss:gv('dEL'),lic:gv('dLC'),epf:gv('dEP'),npsE:gv('dNE'),hPr:gv('dHP'),tuit:gv('dTU'),fd5:gv('dF5'),hlS:gv('dHS'),hlP:gv('dHPP'),pSr:gc('dPS'),npsX:gv('dNX'),hInt:gv('dHI'),g80:gv('dGG'),edu:gv('dED')};
+  S.bank={acc:gs('bAc'),ifsc:gs('bIF'),bnm:gs('bNm')};
+  S.regime=document.querySelector('.rcard.on')?.dataset.r||'new';
+  // update types
+  S.types={sal:S.sal.gross>0,stcg:S.stcg.eq>0||S.stcg.oth>0,ltcg:S.ltcg.eq>0||S.ltcg.pr>0||S.ltcg.gd>0,div:S.div.dom>0||S.div.for>0,biz:S.biz.type!=='none'&&S.biz.pr>0,int:S.int.sav>0||S.int.fd>0||S.int.oth>0};
+}
+function goAna(){saveRev();S.res={n:calcTax(S,'new'),o:calcTax(S,'old')};S.res.form=itrForm(S);goStep(2);}
+
+function rReview(){
+  const p=S.per,e=S.emp,sl=S.sal,h=S.hra,d=S.ded;
+  const hasExt=Object.keys(S.extracted).length>0;
+  return`<div class="card">
+  <div class="chd"><div class="cic">✏️</div><div class="ctt"><h2>Review & Edit Data</h2><p>${hasExt?'Documents నుండి auto-extracted — verify చేయండి, edit చేయండి':'Manual గా enter చేయండి'}</p></div></div>
+  ${hasExt?`<div class="gb"><div class="te">✅ Documents నుండి data automatically extracted & filled! Below fields verify చేయండి. Missing values manually add చేయండి.</div></div>`:`<div class="ob"><div class="te">📝 Documents upload చేయలేదు. మీ income details manually enter చేయండి. అన్ని amounts FY 2025-26 (April 2025 – March 2026) annual totals.</div></div>`}
+
+  <div class="stit">Tax Regime</div>
+  <div class="rcards">
+    <div class="rcard ${S.regime==='new'?'on':''}" data-r="new" onclick="setReg('new')"><h4>🆕 New Regime <span class="rbdg">Budget 2025</span></h4><div class="rs">₹12L వరకు ZERO tax | Std Ded ₹75,000</div><div class="rsl">0–4L:0%|4–8L:5%|8–12L:10%|12–16L:15%|16–20L:20%|20–24L:25%|24L+:30%</div></div>
+    <div class="rcard ${S.regime==='old'?'on':''}" data-r="old" onclick="setReg('old')"><h4>🏛️ Old Regime</h4><div class="rs">80C, 80D, HRA, Home Loan allowed | ₹5L వరకు zero tax</div><div class="rsl">0–2.5L:0%|2.5–5L:5%|5–10L:20%|10L+:30%</div></div>
+  </div>
+
+  <div class="stit">👤 Personal Details</div>
+  <div class="g2">
+    <div class="fg"><label>Full Name<span class="tl2">PAN card లో ఉన్నట్లు</span></label><input id="pNm" value="${p.name}" placeholder="As per PAN" oninput="oninp()"></div>
+    <div class="fg"><label>PAN Number</label><input id="pPN" value="${p.pan}" placeholder="ABCDE1234F" maxlength="10" style="text-transform:uppercase"></div>
+    <div class="fg"><label>Date of Birth<span class="tl2">DD/MM/YYYY</span></label><input id="pDB" value="${p.dob}" placeholder="01/01/1990"></div>
+    <div class="fg"><label>Mobile</label><input id="pMb" value="${p.mobile}" placeholder="9876543210" type="tel"></div>
+    <div class="fg"><label>Email</label><input id="pEm" value="${p.email}" placeholder="you@email.com" type="email"></div>
+    <div class="fg"><label>Address</label><input id="pAd" value="${p.addr}" placeholder="Full address"></div>
+  </div>
+  <div class="g3" style="margin-top:14px">
+    <div class="fg"><label>Employer Name</label><input id="eNm" value="${e.name}" placeholder="Company name"></div>
+    <div class="fg"><label>Employer PAN</label><input id="ePN" value="${e.pan}" placeholder="AAAAA1234A"></div>
+    <div class="fg"><label>Employer TAN</label><input id="eTN" value="${e.tan}" placeholder="AAAA12345A"></div>
+  </div>
+
+  <div class="stit">💼 Salary Income (Form 16 Part B)</div>
+  <div class="ib"><div class="te">Gross Salary = Basic + HRA + LTA + Allowances. Standard Deduction (₹75K/₹50K) automatic గా deduct అవుతుంది — manually enter చేయకండి.</div></div>
+  <div class="g2">
+    <div class="fg"><label>Gross Salary<span class="tl2">Form 16 Part B — total before deductions</span></label><div class="ri"><input type="number" id="sGr" value="${sl.gross||''}" oninput="oninp()"></div></div>
+    <div class="fg"><label>Basic Salary<span class="tl2">HRA calculation కోసం</span></label><div class="ri"><input type="number" id="sBa" value="${sl.basic||''}" oninput="oninp()"></div></div>
+    <div class="fg"><label>HRA Received (Employer నుండి)<span class="tl2">Annual HRA amount</span></label><div class="ri"><input type="number" id="sHR" value="${sl.hraR||''}" oninput="oninp()"></div></div>
+    <div class="fg"><label>Annual Rent Paid<span class="tl2">House rent (Old Regime HRA exemption)</span></label><div class="ri"><input type="number" id="sRt" value="${h.rent||''}" oninput="oninp()"></div></div>
+    <div class="fg"><label>Professional Tax<span class="tl2">Max ₹2,500</span></label><div class="ri"><input type="number" id="sPT" value="${sl.profT||''}" oninput="oninp()"></div></div>
+    <div class="fg"><label>Employer NPS (80CCD-2)<span class="tl2">Both regimes లో deductible</span></label><div class="ri"><input type="number" id="sEN" value="${sl.eNPS||''}" oninput="oninp()"></div></div>
+  </div>
+  <label style="display:flex;align-items:center;gap:8px;margin-top:10px;cursor:pointer"><input type="checkbox" id="sMt" ${h.metro?'checked':''} onchange="oninp()" style="width:16px;height:16px"><span style="font-size:12px">Metro City? (Mumbai/Delhi/Chennai/Kolkata)</span></label>
+
+  <div class="stit">📈 Capital Gains (Broker Statement నుండి)</div>
+  <div class="g3">
+    <div class="fg"><label>STCG Equity/MF u/s 111A<span class="tl2">12 months లోపు — 20% rate</span></label><div class="ri"><input type="number" id="sgEq" value="${S.stcg.eq||''}" oninput="oninp()"></div></div>
+    <div class="fg"><label>STCG Other Assets<span class="tl2">Debt MF, bonds — Slab rate</span></label><div class="ri"><input type="number" id="sgOt" value="${S.stcg.oth||''}" oninput="oninp()"></div></div>
+    <div class="fg"></div>
+    <div class="fg"><label>LTCG Equity/MF u/s 112A<span class="tl2">GROSS — ₹1.25L exempt auto</span></label><div class="ri"><input type="number" id="lgEq" value="${S.ltcg.eq||''}" oninput="oninp()"></div></div>
+    <div class="fg"><label>LTCG Property<span class="tl2">24+ months — 12.5%</span></label><div class="ri"><input type="number" id="lgPr" value="${S.ltcg.pr||''}" oninput="oninp()"></div></div>
+    <div class="fg"><label>LTCG Gold / Other<span class="tl2">24+ months — 12.5%</span></label><div class="ri"><input type="number" id="lgGd" value="${S.ltcg.gd||''}" oninput="oninp()"></div></div>
+  </div>
+
+  <div class="stit">💰 Other Income (AIS నుండి)</div>
+  <div class="g3">
+    <div class="fg"><label>Savings Interest<span class="tl2">Old: 80TTA ₹10K exempt</span></label><div class="ri"><input type="number" id="inSv" value="${S.int.sav||''}" oninput="oninp()"></div></div>
+    <div class="fg"><label>FD/RD Interest<span class="tl2">Form 26AS Part B</span></label><div class="ri"><input type="number" id="inFD" value="${S.int.fd||''}" oninput="oninp()"></div></div>
+    <div class="fg"><label>Dividend Income<span class="tl2">Indian stocks/MF dividend</span></label><div class="ri"><input type="number" id="dvDm" value="${S.div.dom||''}" oninput="oninp()"></div></div>
+    <div class="fg"><label>Foreign Dividend<span class="tl2">US stocks etc.</span></label><div class="ri"><input type="number" id="dvFr" value="${S.div.for||''}" oninput="oninp()"></div></div>
+    <div class="fg"><label>Other Interest<span class="tl2">Bonds, P2P</span></label><div class="ri"><input type="number" id="inOt" value="${S.int.oth||''}" oninput="oninp()"></div></div>
+  </div>
+
+  <div class="stit">🏢 Business Income (if any)</div>
+  <div class="g3">
+    <div class="fg"><label>Business Type</label><select id="bzTy" onchange="oninp()"><option value="none">No Business Income</option><option value="regular" ${S.biz.type==='regular'?'selected':''}>Regular Business</option><option value="44AD" ${S.biz.type==='44AD'?'selected':''}>Presumptive 44AD</option><option value="44ADA" ${S.biz.type==='44ADA'?'selected':''}>Presumptive 44ADA</option></select></div>
+    <div class="fg"><label>Annual Turnover</label><div class="ri"><input type="number" id="bzTO" value="${S.biz.to||''}" oninput="oninp()"></div></div>
+    <div class="fg"><label>Net Taxable Profit</label><div class="ri"><input type="number" id="bzPr" value="${S.biz.pr||''}" oninput="oninp()"></div></div>
+  </div>
+
+  <div class="stit">🏦 TDS & Tax Paid (Form 26AS నుండి)</div>
+  <div class="g3">
+    <div class="fg"><label>TDS on Salary (Form 16 Part A)</label><div class="ri"><input type="number" id="tEm" value="${S.tds.emp||''}" oninput="oninp()"></div></div>
+    <div class="fg"><label>TDS on FD/Interest</label><div class="ri"><input type="number" id="tIn" value="${S.tds.int||''}" oninput="oninp()"></div></div>
+    <div class="fg"><label>TDS on Dividend</label><div class="ri"><input type="number" id="tDv" value="${S.tds.div||''}" oninput="oninp()"></div></div>
+    <div class="fg"><label>Other TDS</label><div class="ri"><input type="number" id="tOt" value="${S.tds.oth||''}" oninput="oninp()"></div></div>
+    <div class="fg"><label>Advance Tax Paid</label><div class="ri"><input type="number" id="tAv" value="${S.adv||''}" oninput="oninp()"></div></div>
+  </div>
+
+  <div class="stit">🛡️ Deductions (Old Regime)</div>
+  <div class="dgrid">
+    <div class="ditem"><label>PPF <span class="lim">80C</span></label><div class="ri"><input type="number" id="dPF" value="${d.ppf||''}" oninput="oninp()"></div></div>
+    <div class="ditem"><label>ELSS <span class="lim">80C</span></label><div class="ri"><input type="number" id="dEL" value="${d.elss||''}" oninput="oninp()"></div></div>
+    <div class="ditem"><label>LIC Premium <span class="lim">80C</span></label><div class="ri"><input type="number" id="dLC" value="${d.lic||''}" oninput="oninp()"></div></div>
+    <div class="ditem"><label>EPF Employee <span class="lim">80C</span></label><div class="ri"><input type="number" id="dEP" value="${d.epf||''}" oninput="oninp()"></div></div>
+    <div class="ditem"><label>NPS Employee <span class="lim">80C</span></label><div class="ri"><input type="number" id="dNE" value="${d.npsE||''}" oninput="oninp()"></div></div>
+    <div class="ditem"><label>Home Loan Principal <span class="lim">80C</span></label><div class="ri"><input type="number" id="dHP" value="${d.hPr||''}" oninput="oninp()"></div></div>
+    <div class="ditem"><label>Health Ins Self <span class="lim">80D ₹25K</span></label><div class="ri"><input type="number" id="dHS" value="${d.hlS||''}" oninput="oninp()"></div></div>
+    <div class="ditem"><label>Health Ins Parents <span class="lim">80D ₹25-50K</span></label><div class="ri"><input type="number" id="dHPP" value="${d.hlP||''}" oninput="oninp()"></div><label style="display:flex;align-items:center;gap:6px;margin-top:6px;cursor:pointer"><input type="checkbox" id="dPS" ${d.pSr?'checked':''} style="width:14px;height:14px"><span style="font-size:11px">Parents Senior (60+)?</span></label></div>
+    <div class="ditem"><label>NPS Extra <span class="lim">80CCD(1B) ₹50K — Both Regimes!</span></label><div class="ri"><input type="number" id="dNX" value="${d.npsX||''}" oninput="oninp()"></div></div>
+    <div class="ditem"><label>Home Loan Interest <span class="lim">24(b) ₹2L</span></label><div class="ri"><input type="number" id="dHI" value="${d.hInt||''}" oninput="oninp()"></div></div>
+    <div class="ditem"><label>Donation 80G</label><div class="ri"><input type="number" id="dGG" value="${d.g80||''}" oninput="oninp()"></div></div>
+    <div class="ditem"><label>Edu Loan Interest <span class="lim">80E</span></label><div class="ri"><input type="number" id="dED" value="${d.edu||''}" oninput="oninp()"></div></div>
+    <input type="hidden" id="dTU" value="${d.tuit||0}"><input type="hidden" id="dF5" value="${d.fd5||0}">
+  </div>
+
+  <div class="stit">🏦 Bank Details (Refund)</div>
+  <div class="g3">
+    <div class="fg"><label>Account Number</label><input id="bAc" value="${S.bank.acc}" placeholder="Account number"></div>
+    <div class="fg"><label>IFSC Code</label><input id="bIF" value="${S.bank.ifsc}" placeholder="SBIN0001234"></div>
+    <div class="fg"><label>Bank Name</label><input id="bNm" value="${S.bank.bnm}" placeholder="Bank name"></div>
+  </div>
+
+  <div class="bgrp">
+    <button class="btn bs" onclick="goStep(0)">← Upload</button>
+    <button class="btn bp" onclick="goAna()">📊 Auto Analysis చూడండి →</button>
+  </div></div>`;
+}
+
+// ── STEP 2: ANALYSIS ─────────────────────────────────────────
+function buildTeluguAnalysis(S2,rN,rO){
+  const lines=[];const sv=Math.abs(rN.totTax-rO.totTax);const recN=rN.totTax<=rO.totTax;
+  lines.push('📊 మీ పన్ను పరిస్థితి విశ్లేషణ — FY 2025-26 (AY 2026-27)\n');
+  if(S2.sal.gross>0)lines.push(`💼 వేతన ఆదాయం: ${f(S2.sal.gross)}\n   Standard Deduction ${f(rN.std)} తర్వాత Net Salary: ${f(rN.salNet)}`);
+  if(S2.types.stcg&&S2.stcg.eq>0)lines.push(`📈 STCG (Equity): ${f(S2.stcg.eq)} × 20% = ${f(rN.stTax)} పన్ను`);
+  if(S2.types.ltcg&&S2.ltcg.eq>0){const t=Math.max(0,S2.ltcg.eq-125000);lines.push(`🏆 LTCG (Equity): ${f(S2.ltcg.eq)} − ₹1.25L exempt = ${f(t)} taxable × 12.5% = ${f(rN.ltETax)} పన్ను`);}
+  if(S2.types.ltcg&&S2.ltcg.pr>0)lines.push(`🏠 LTCG (Property): ${f(S2.ltcg.pr)} × 12.5% = ${f(rN.ltPTax)} పన్ను`);
+  if(S2.types.div&&(S2.div.dom>0||S2.div.for>0))lines.push(`💰 Dividend: ${f((S2.div.dom||0)+(S2.div.for||0))} — Slab rate లో taxable`);
+  if(S2.types.int&&(S2.int.sav>0||S2.int.fd>0))lines.push(`🏦 Interest: ${f((S2.int.sav||0)+(S2.int.fd||0))} — Slab rate లో taxable`);
+  lines.push(`\n📊 Gross Total Income: ${f(rN.gti)}`);
+  if(rN.txReg<=1200000&&rN.sT===0)lines.push('\n🎉 Section 87A Rebate: Taxable income ₹12L లోపు — New Regime లో ZERO slab tax!');
+  else if(rO.txReg<=500000&&rO.sT===0)lines.push('\n🎉 Section 87A Rebate: Deductions తర్వాత income ₹5L లోపు — Old Regime లో ZERO slab tax!');
+  lines.push('\n⚖️ Regime Comparison:');
+  lines.push(`   • New Regime: ${f(rN.totTax)} (${rN.due>=0?'Due: '+f(rN.due):'Refund: '+f(Math.abs(rN.due))})`);
+  lines.push(`   • Old Regime: ${f(rO.totTax)} (${rO.due>=0?'Due: '+f(rO.due):'Refund: '+f(Math.abs(rO.due))})`);
+  lines.push('');
+  if(recN){lines.push(`✅ New Regime మీకు మేలు — ${f(sv)} save అవుతుంది!`);lines.push(rN.txReg<=1200000?'   Budget 2025: ₹12L వరకు zero tax. Standard Deduction ₹75,000 అదనంగా.':'   New Regime slabs మీ income కి beneficial.');}
+  else{lines.push(`✅ Old Regime మీకు మేలు — ${f(sv)} save అవుతుంది!`);lines.push(`   మీ deductions ${f(rO.totDed)} వల్ల taxable income ${f(rO.txReg)} కి reduce అయింది.`);}
+  const c80=rN.c80used;if(c80<150000&&S2.regime==='old'){lines.push('');lines.push(`📦 80C Gap: మీకు ₹${(150000-c80).toLocaleString('en-IN')} మరింత invest అవకాశం. PPF, ELSS లో invest చేయండి.`);}
+  if((S2.ded.npsX||0)<50000)lines.push(`\n💼 NPS 80CCD(1B): ₹${(50000-(S2.ded.npsX||0)).toLocaleString('en-IN')} extra — Both regimes లో available!`);
+  if(S2.types.ltcg&&S2.ltcg.eq>125000)lines.push('\n📈 LTCG Harvest: ప్రతి year ₹1.25L equity profit book చేసి re-buy — Zero tax per year!');
+  lines.push('\n📅 Due Date: July 31, 2026 | Late penalty: ₹5,000 (>₹5L income) | ₹1,000 (≤₹5L)');
+  return lines.join('\n');
+}
+
+function rAnalysis(){
+  const r=S.res,rN=r.n,rO=r.o,recN=rN.totTax<=rO.totTax,sv=Math.abs(rN.totTax-rO.totTax);
+  return`<div class="card">
+  <div class="chd"><div class="cic">📊</div><div class="ctt"><h2>Automatic Tax Analysis</h2><p>100% JavaScript — No API, Instant!</p></div></div>
+  <div class="tc">
+    <div class="tb old"><h3>🏛️ Old Regime${!recN?' <span style="background:var(--gr2);color:#fff;font-size:9px;padding:2px 7px;border-radius:8px;margin-left:4px">✓ BETTER</span>':''}</h3>
+    <div class="tamt">${f(rO.totTax)}</div>
+    <div class="trows"><div><span>Gross Salary</span><span>${f(rO.gross)}</span></div><div><span>Std Deduction</span><span>−${f(rO.std)}</span></div>${rO.hEx>0?`<div><span>HRA Exempt</span><span>−${f(rO.hEx)}</span></div>`:''}<div><span>All Deductions</span><span>−${f(rO.totDed)}</span></div><div><span>Taxable Income</span><span>${f(rO.txReg)}</span></div><div><span>Slab Tax</span><span>${f(rO.sT)}</span></div>${rO.stTax>0?`<div><span>STCG Tax 20%</span><span>${f(rO.stTax)}</span></div>`:''}<div><span>Cess 4%</span><span>${f(rO.cess)}</span></div><div><span>TDS Paid</span><span>−${f(rO.paid)}</span></div></div>
+    <div style="margin-top:8px;font-size:12px;font-weight:700;color:${rO.due>=0?'#CC0000':'var(--gr)'}">${rO.due>=0?'💸 Due: '+f(rO.due):'💰 Refund: '+f(Math.abs(rO.due))}</div></div>
+    <div class="tb nw"><h3>🆕 New Regime${recN?' <span style="background:var(--gr2);color:#fff;font-size:9px;padding:2px 7px;border-radius:8px;margin-left:4px">✓ BETTER</span>':''}</h3>
+    <div class="tamt">${f(rN.totTax)}</div>
+    <div class="trows"><div><span>Gross Salary</span><span>${f(rN.gross)}</span></div><div><span>Std Deduction</span><span>−₹75,000</span></div><div><span>Taxable Income</span><span>${f(rN.txReg)}</span></div><div><span>Slab Tax</span><span>${f(rN.sT)}</span></div>${rN.stTax>0?`<div><span>STCG Tax 20%</span><span>${f(rN.stTax)}</span></div>`:''}<div><span>Cess 4%</span><span>${f(rN.cess)}</span></div><div><span>TDS Paid</span><span>−${f(rN.paid)}</span></div></div>
+    <div style="margin-top:8px;font-size:12px;font-weight:700;color:${rN.due>=0?'#CC0000':'var(--gr)'}">${rN.due>=0?'💸 Due: '+f(rN.due):'💰 Refund: '+f(Math.abs(rN.due))}</div>
+    ${sv>500?`<div class="svbdg">💰 ${f(sv)} save!</div>`:''}</div>
+  </div>
+  <div class="recbox"><div style="font-size:32px">${recN?'🆕':'🏛️'}</div><div><h3>${recN?'New Regime':'Old Regime'} మీకు మేలు — ${f(sv)} save!</h3><p>${recN?`₹12L వరకు zero tax. Standard Deduction ₹75,000 automatic.`:`మీ deductions ${f(rO.totDed)} వల్ల Old Regime beneficial.`}</p></div></div>
+  <div class="stit">ITR Form</div>
+  <div class="fbdg2">📄 ${r.form} ఫైల్ చేయాలి</div>
+  <div class="ib"><div class="te">${r.form.includes('ITR-1')?'ITR-1: Salary + interest/dividend ≤₹50L. No capital gains.':r.form.includes('ITR-2')?'ITR-2: Salary + Capital Gains. CG ఉన్నప్పుడు ITR-1 file చేయకూడదు.':r.form.includes('ITR-3')?'ITR-3: Business + Capital Gains. Books of accounts mandatory.':'ITR-4: Presumptive business ≤₹50L total income.'}</div></div>
+  <div class="ana-hero"><h3>🤖 Automatic Telugu Analysis (No API!)</h3><div class="ana-body">${buildTeluguAnalysis(S,rN,rO)}</div></div>
+  <div class="stit">💡 Tax Saving Tips</div>
+  <div class="sug-list">${buildSugg()}</div>
+  <div class="bgrp"><button class="btn bs" onclick="goStep(1)">← Review</button><button class="btn bp" onclick="goStep(3)">📄 Complete ITR Preview →</button></div>
+  </div>`;
+}
+
+function buildSugg(){
+  const r=S.res.n,items=[];
+  if(r.c80used<150000&&S.regime==='old')items.push({i:'📦',t:'80C Gap ₹'+(150000-r.c80used).toLocaleString('en-IN'),d:'PPF, ELSS, LIC లో invest చేయండి.',s:(150000-r.c80used)*0.3});
+  if((S.ded.npsX||0)<50000)items.push({i:'🏦',t:'NPS 80CCD(1B) — Both Regimes!',d:`₹${(50000-(S.ded.npsX||0)).toLocaleString('en-IN')} extra NPS — New Regime లో కూడా allowed!`,s:(50000-(S.ded.npsX||0))*0.3});
+  if(S.types.ltcg&&S.ltcg.eq>125000)items.push({i:'📈',t:'LTCG Harvesting',d:'ప్రతి year ₹1.25L profit book+re-buy — Zero tax per year!',s:125000*0.125});
+  if(S.regime==='old'&&S.res.n.totTax<S.res.o.totTax)items.push({i:'🔄',t:'New Regime Switch!',d:`${f(Math.abs(S.res.n.totTax-S.res.o.totTax))} save అవుతుంది.`,s:Math.abs(S.res.n.totTax-S.res.o.totTax)});
+  if(S.regime==='new'&&S.res.o.totTax<S.res.n.totTax)items.push({i:'🔄',t:'Old Regime Beneficial!',d:`${f(Math.abs(S.res.o.totTax-S.res.n.totTax))} save అవుతుంది — deductions maximize చేయండి.`,s:Math.abs(S.res.o.totTax-S.res.n.totTax)});
+  if(!items.length)return`<div class="gb"><div class="te">✅ మీరు optimize చేశారు!</div></div>`;
+  return items.map(it=>`<div class="sug"><div class="si">${it.i}</div><div class="sug-body"><h4>${it.t}</h4><p>${it.d}</p></div>${it.s>0?`<div class="sug-sv"><div class="sa">${f(it.s)}</div><div class="sl">potential saving</div></div>`:''}</div>`).join('');
+}
+
+// ── STEP 3: ITR PREVIEW ──────────────────────────────────────
+function rPreview(){
+  const r=S.res,res=r[S.regime==='new'?'n':'o'],isN=S.regime==='new',p=S.per,form=r.form;
+  const hSal=S.sal.gross>0,hCG=S.types.stcg||S.types.ltcg,hOS=S.types.div||S.types.int,hBiz=S.types.biz&&S.biz.type!=='none';
+  const osT=(S.div.dom||0)+(S.div.for||0)+(S.int.sav||0)+(S.int.fd||0)+(S.int.oth||0);
+  const paid=(S.tds.emp||0)+(S.tds.int||0)+(S.tds.div||0)+(S.tds.oth||0)+(S.adv||0);
+  return`<div class="card" style="padding-bottom:12px">
+  <div class="chd"><div class="cic">📄</div><div class="ctt"><h2>Complete ITR Preview — ${form}</h2><p>Portal లో same data enter చేయండి — ప్రతి field కి explanation</p></div></div>
+  <div class="fbdg2">📄 ${form} | AY 2026-27 | ${isN?'New Regime (115BAC)':'Old Regime'}</div>
+  <div class="ib"><div class="te">📌 ఈ preview reference. Actual filing: incometax.gov.in → Login → e-File → File Income Tax Return → AY 2026-27 → ${form}</div></div>
+  <div class="itrw">
+    <div class="itrhd"><h3>INCOME TAX RETURN — ${form}</h3><p>Assessment Year 2026-27 | Financial Year 2025-26 | Government of India</p><p>Original Return u/s 139(1) | ${isN?'New Tax Regime u/s 115BAC(1A)':'Old Tax Regime'}</p></div>
+    <div class="isec"><div class="istit">📋 Part A — General Information</div>
+      <div class="irow"><span class="lb">Name</span><span class="vl">${p.name||'—'}</span></div>
+      <div class="irow"><span class="lb">PAN</span><span class="vl">${p.pan||'XXXXXXXXXXX'}</span></div>
+      <div class="irow"><span class="lb">DOB / Mobile / Email</span><span class="vl">${p.dob||'—'} | ${p.mobile||'—'}</span></div>
+      <div class="irow"><span class="lb">Tax Regime<span class="wl" onclick="why('xR')">📌 ఎందుకు?</span></span><span class="vl">${isN?'New Regime u/s 115BAC(1A)':'Old Regime'}</span></div>
+      <div class="wb" id="xR"><div class="te">${isN?`New Regime: Tax ${f(r.n.totTax)} vs Old ${f(r.o.totTax)} — ${f(Math.abs(r.n.totTax-r.o.totTax))} savings. Budget 2025 ₹12L వరకు zero tax.`:`Old Regime: Deductions ${f(res.totDed)} వల్ల ${f(Math.abs(r.n.totTax-r.o.totTax))} less tax.`}</div></div>
+      <div class="irow"><span class="lb">Employer / TAN</span><span class="vl">${S.emp.name||'—'} | ${S.emp.tan||'—'}</span></div>
+    </div>
+    ${hSal?`<div class="isec"><div class="istit">💼 Schedule S — Salary Income</div>
+      <div class="irow"><span class="lb">S1. Gross Salary (Form 16 Part B)</span><span class="vl">${f(S.sal.gross)}</span></div>
+      <div class="irow"><span class="lb">S2. Standard Deduction u/s 16(ia)<span class="wl" onclick="why('xSD')">📌</span></span><span class="vl">(${f(res.std)})</span></div>
+      <div class="wb" id="xSD"><div class="te">${isN?'New Regime ₹75,000':'Old Regime ₹50,000'} — Automatically allowed. No proof needed.</div></div>
+      <div class="irow"><span class="lb">S3. Professional Tax u/s 16(iii)</span><span class="vl">(${f(Math.min(2500,S.sal.profT||0))})</span></div>
+      ${!isN&&res.hEx>0?`<div class="irow"><span class="lb">S4. HRA Exemption u/s 10(13A)<span class="wl" onclick="why('xHR')">📌</span></span><span class="vl">(${f(res.hEx)})</span></div><div class="wb" id="xHR"><div class="te">Min of: HRA received ${f(S.sal.hraR)}, Rent−10%basic=${f((S.hra.rent||0)-.1*(S.sal.basic||0))}, ${S.hra.metro?'50%':'40%'} basic=${f((S.sal.basic||0)*(S.hra.metro?.5:.4))}. Result: ${f(res.hEx)}</div></div>`:''}
+      ${S.sal.eNPS?`<div class="irow"><span class="lb">S5. Employer NPS 80CCD(2)</span><span class="vl">(${f(S.sal.eNPS)})</span></div>`:''}
+      <div class="irow isub"><span class="lb">Net Salary Income</span><span class="vl">${f(res.salNet)}</span></div>
+    </div>`:''}
+    ${hCG?`<div class="isec"><div class="istit">📈 Schedule CG — Capital Gains</div>
+      ${S.types.stcg&&S.stcg.eq?`<div class="irow ihdr"><span class="lb">A. Short Term (STCG)</span></div><div class="irow"><span class="lb">A1. STCG u/s 111A — Equity/MF @ 20%<span class="wl" onclick="why('xST')">📌</span></span><span class="vl">${f(S.stcg.eq)}</span></div><div class="wb" id="xST"><div class="te">Budget 2024: 15%→20%. 12 months లోపు sold equity. Tax: ${f(res.stTax)} (${f(S.stcg.eq)}×20%+cess=20.8%).</div></div>`:''}
+      ${S.types.stcg&&S.stcg.oth?`<div class="irow"><span class="lb">A2. STCG Other (Slab Rate)</span><span class="vl">${f(S.stcg.oth)}</span></div>`:''}
+      ${S.types.ltcg&&S.ltcg.eq?`<div class="irow ihdr" style="margin-top:4px"><span class="lb">B. Long Term (LTCG)</span></div><div class="irow"><span class="lb">B1. LTCG 112A — Equity Gross</span><span class="vl">${f(S.ltcg.eq)}</span></div><div class="irow"><span class="lb">B2. Less: Exemption 112A (₹1,25,000)<span class="wl" onclick="why('xLT')">📌</span></span><span class="vl">(${f(res.ltEx)})</span></div><div class="wb" id="xLT"><div class="te">₹1.25L per year equity LTCG tax-free! Budget 2024 ₹1L→₹1.25L. Taxable: ${f(res.ltEqT)} @ 12.5% = ${f(res.ltETax)}</div></div><div class="irow"><span class="lb">B3. Taxable LTCG Equity @ 12.5%</span><span class="vl">${f(res.ltEqT)}</span></div>`:''}
+      ${S.types.ltcg&&S.ltcg.pr?`<div class="irow"><span class="lb">B4. LTCG Property @ 12.5%</span><span class="vl">${f(S.ltcg.pr)}</span></div>`:''}
+      ${S.types.ltcg&&S.ltcg.gd?`<div class="irow"><span class="lb">B5. LTCG Gold @ 12.5%</span><span class="vl">${f(S.ltcg.gd)}</span></div>`:''}
+    </div>`:''}
+    ${hOS?`<div class="isec"><div class="istit">💰 Schedule OS — Other Sources</div>
+      ${S.types.div&&S.div.dom?`<div class="irow"><span class="lb">OS1. Dividend Domestic</span><span class="vl">${f(S.div.dom)}</span></div>`:''}
+      ${S.types.div&&S.div.for?`<div class="irow"><span class="lb">OS2. Dividend Foreign</span><span class="vl">${f(S.div.for)}</span></div>`:''}
+      ${S.types.int&&S.int.sav?`<div class="irow"><span class="lb">OS3. Savings Interest</span><span class="vl">${f(S.int.sav)}</span><span class="xpl">Old: 80TTA ₹10K exempt</span></div>`:''}
+      ${S.types.int&&S.int.fd?`<div class="irow"><span class="lb">OS4. FD Interest</span><span class="vl">${f(S.int.fd)}</span></div>`:''}
+      <div class="irow isub"><span class="lb">Total Other Sources</span><span class="vl">${f(osT)}</span></div>
+    </div>`:''}
+    ${hBiz?`<div class="isec"><div class="istit">🏢 Schedule BP — Business Income</div>
+      <div class="irow"><span class="lb">Type</span><span class="vl">${S.biz.type==='44AD'?'Presumptive 44AD':S.biz.type==='44ADA'?'Presumptive 44ADA':'Regular'}</span></div>
+      <div class="irow isub"><span class="lb">Net Taxable Profit</span><span class="vl">${f(S.biz.pr)}</span></div>
+    </div>`:''}
+    <div class="isec"><div class="istit">📊 Part B-GTI — Gross Total Income</div>
+      ${hSal?`<div class="irow"><span class="lb">1. Salary</span><span class="vl">${f(res.salNet)}</span></div>`:''}
+      ${S.types.stcg&&S.stcg.oth?`<div class="irow"><span class="lb">2. STCG Other (Slab)</span><span class="vl">${f(S.stcg.oth)}</span></div>`:''}
+      ${hBiz?`<div class="irow"><span class="lb">3. Business</span><span class="vl">${f(S.biz.pr)}</span></div>`:''}
+      ${hOS?`<div class="irow"><span class="lb">4. Other Sources</span><span class="vl">${f(osT)}</span></div>`:''}
+      ${S.types.stcg&&S.stcg.eq?`<div class="irow"><span class="lb">5. STCG 111A @ 20%</span><span class="vl">${f(S.stcg.eq)}</span></div>`:''}
+      ${S.types.ltcg&&S.ltcg.eq?`<div class="irow"><span class="lb">6. LTCG 112A taxable @ 12.5%</span><span class="vl">${f(res.ltEqT)}</span></div>`:''}
+      ${S.types.ltcg&&(S.ltcg.pr||S.ltcg.gd)?`<div class="irow"><span class="lb">7. LTCG Property/Gold @ 12.5%</span><span class="vl">${f(res.ltPr)}</span></div>`:''}
+      <div class="irow isub"><span class="lb" style="font-weight:800">Gross Total Income (GTI)</span><span class="vl" style="font-size:14px">${f(res.gti)}</span></div>
+    </div>
+    ${!isN&&res.totDed>0?`<div class="isec"><div class="istit">🛡️ Part C — Chapter VI-A Deductions</div>
+      ${Object.entries(res.dedMap).filter(([,v])=>v>0).map(([k,v])=>`<div class="irow"><span class="lb">Sec ${k}</span><span class="vl">(${f(v)})</span></div>`).join('')}
+      <div class="irow isub"><span class="lb">Total Deductions</span><span class="vl">(${f(res.totDed)})</span></div>
+    </div>`:isN&&res.npsX>0?`<div class="isec"><div class="istit">🛡️ Part C — NPS Deduction (New Regime)</div><div class="irow"><span class="lb">80CCD(1B) NPS</span><span class="vl">(${f(res.npsX)})</span></div></div>`:''}
+    <div class="isec"><div class="istit">🧮 Part D — Tax Computation</div>
+      <div class="irow"><span class="lb">D1. Total Taxable Income</span><span class="vl">${f(res.txReg)}</span></div>
+      ${res.sT>0?`<div class="irow"><span class="lb">D2. Slab Tax<span class="wl" onclick="why('xSL')">📌 ఎందుకు?</span></span><span class="vl">${f(res.sT)}</span></div><div class="wb" id="xSL"><div class="te">${isN?'New Regime 2025: 0–4L:0%|4–8L:5%|8–12L:10%|12–16L:15%|16–20L:20%|20–24L:25%|24L+:30%. ₹12L వరకు 87A rebate=Zero!':'Old Regime: 0–2.5L:0%|2.5–5L:5%|5–10L:20%|10L+:30%. ₹5L వరకు 87A rebate.'}</div></div>`:'<div class="irow"><span class="lb">D2. Slab Tax (87A Rebate Applied)</span><span class="vl">₹0</span></div>'}
+      ${res.stTax>0?`<div class="irow"><span class="lb">D3. STCG Tax @ 20%</span><span class="vl">${f(res.stTax)}</span></div>`:''}
+      ${res.ltETax>0?`<div class="irow"><span class="lb">D4. LTCG Equity @ 12.5%</span><span class="vl">${f(res.ltETax)}</span></div>`:''}
+      ${res.ltPTax>0?`<div class="irow"><span class="lb">D5. LTCG Property @ 12.5%</span><span class="vl">${f(res.ltPTax)}</span></div>`:''}
+      ${res.sur>0?`<div class="irow"><span class="lb">D6. Surcharge</span><span class="vl">${f(res.sur)}</span></div>`:''}
+      <div class="irow"><span class="lb">D7. Health & Education Cess @ 4%</span><span class="vl">${f(res.cess)}</span><span class="xpl">2018 నుండి 3%→4%. Mandatory all taxpayers.</span></div>
+      <div class="irow itax"><span class="lb" style="font-weight:800">D8. Total Tax Liability</span><span class="vl">${f(res.totTax)}</span></div>
+    </div>
+    <div class="isec"><div class="istit">🏦 Tax Payments (TDS + Advance Tax)</div>
+      ${S.tds.emp?`<div class="irow"><span class="lb">TDS on Salary (Form 16 Part A)</span><span class="vl">${f(S.tds.emp)}</span></div>`:''}
+      ${S.tds.int?`<div class="irow"><span class="lb">TDS on Interest (26AS)</span><span class="vl">${f(S.tds.int)}</span></div>`:''}
+      ${S.tds.div?`<div class="irow"><span class="lb">TDS on Dividend</span><span class="vl">${f(S.tds.div)}</span></div>`:''}
+      ${S.adv?`<div class="irow"><span class="lb">Advance Tax Paid</span><span class="vl">${f(S.adv)}</span></div>`:''}
+      <div class="irow isub"><span class="lb">Total Tax Paid</span><span class="vl">${f(paid)}</span></div>
+      <div class="irow ${res.due>=0?'itax':'iref'}"><span class="lb" style="font-weight:800">${res.due>=0?'⚠️ Tax Payable (Challan 280)':'✅ Refund Due to You'}</span><span class="vl">${f(Math.abs(res.due))}</span></div>
+      ${res.due>0?`<div class="ob" style="margin:8px 0 0"><div class="te">⚠️ ${f(res.due)} pay చేయాలి — incometax.gov.in → e-Pay Tax → Challan 280 → Type 300 (Self Assessment)</div></div>`:`<div class="gb" style="margin:8px 0 0"><div class="te">✅ Refund ${f(Math.abs(res.due))} — File + e-Verify చేసిన తర్వాత 30-60 days లో bank account లో వస్తుంది!</div></div>`}
+    </div>
+    <div class="isec"><div class="istit">🏦 Bank Account Details</div>
+      <div class="irow"><span class="lb">Bank Name</span><span class="vl">${S.bank.bnm||'—'}</span></div>
+      <div class="irow"><span class="lb">Account Number</span><span class="vl">${S.bank.acc||'—'}</span></div>
+      <div class="irow"><span class="lb">IFSC Code</span><span class="vl">${S.bank.ifsc||'—'}</span></div>
+    </div>
+    <div class="isec"><div class="istit">✍️ Verification</div>
+      <div style="font-size:11px;color:#3A4A62;line-height:1.9">I, <strong>${p.name||'_______________'}</strong>, declare this return is correct per Income Tax Act 1961 for AY 2026-27.
+      <div style="display:flex;justify-content:space-between;margin-top:12px;flex-wrap:wrap;gap:8px">
+        <div><strong>PAN:</strong> ${p.pan||'XXXXXXXXXXX'}<br><strong>Date:</strong> ___/___/2026</div>
+        <div style="text-align:right"><strong>E-Verify within 30 days</strong><br><span style="color:#8090B0;font-size:10px">Aadhaar OTP / Net Banking / TOTP</span></div>
+      </div></div>
+    </div>
+  </div>
+  <div class="ob" style="margin-top:16px"><div class="te">🔴 ACTUAL FILING STEPS:<br>1️⃣ incometax.gov.in → Login (PAN + Password)<br>2️⃣ e-File → File Income Tax Return → AY 2026-27 → ${form} → Online<br>3️⃣ Pre-filled data verify → Missing data add చేయండి<br>4️⃣ ${res.due>0?'Tax Challan 280 pay → Submit':'Directly Submit'} → e-Verify → ITR-V download</div></div>
+  <div class="bgrp">
+    <button class="btn bs" onclick="goStep(2)">← Analysis</button>
+    <button class="btn bs" onclick="window.print()">🖨️ Print / PDF</button>
+    <button class="btn bg2" onclick="window.open('https://www.incometax.gov.in/iec/foportal/','_blank')">🚀 Official Portal</button>
+  </div></div>`;
+}
+
+window.onload=()=>console.log('ITR Assistant v3.0 - PDF.js Auto Extract - No API!');
+</script>
+</body>
+</html>
